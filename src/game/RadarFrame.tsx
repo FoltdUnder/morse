@@ -1,4 +1,5 @@
 import "./RadarFrame.less";
+import { RadarCanvas } from "./RadarCanvas";
 
 export function RadarFrame() {
     return (
@@ -6,7 +7,7 @@ export function RadarFrame() {
             <div className="radar-inner">
                 <div className="glass-rim">
                     <div className="radar-surface">
-                        <div className="radar-placeholder" />
+                        <RadarCanvas />
                         <div className="radar-reflection" />
                     </div>
                 </div>

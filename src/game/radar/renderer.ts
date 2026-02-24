@@ -1,0 +1,214 @@
+export type RadarConfig = {
+    rotationSeconds: number;
+    fadeAlpha: number;
+    rings: number;
+    tickCount: number;
+    sweepSpreadRad: number;
+};
+
+export const defaultRadarConfig: RadarConfig = {
+    rotationSeconds: 5,
+    fadeAlpha: 0.1,
+    rings: 5,
+    tickCount: 24,
+    sweepSpreadRad: 0.22, // ~12°
+};
+
+export type RadarDrawEnv = {
+    ctx: CanvasRenderingContext2D;
+    w: number;
+    h: number;
+    r: number;
+};
+
+function clamp(min: number, v: number, max: number) {
+    return Math.max(min, Math.min(v, max));
+}
+
+export function setupCanvas(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
+    const resize = () => {
+        const dpr = Math.max(1, Math.floor(window.devicePixelRatio || 1));
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = Math.floor(rect.width * dpr);
+        canvas.height = Math.floor(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    resize();
+    return resize;
+}
+
+export function createIntensityModulator() {
+    let target = 1;
+    let current = 1;
+    let nextAt = performance.now();
+
+    return {
+        update(now: number, dt: number) {
+            if (now >= nextAt) {
+                const jitter = Math.random() * 0.10 - 0.05; // ±5%
+                target = 1 + jitter;
+                nextAt = now + 250 + Math.random() * 250; // 2–4x/sec
+            }
+            current += (target - current) * (1 - Math.pow(0.001, dt));
+            return clamp(0.85, current, 1.15);
+        },
+    };
+}
+
+export function beginRadarClip(env: RadarDrawEnv) {
+    const { ctx, w, h, r } = env;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(w / 2, h / 2, r, 0, Math.PI * 2);
+    ctx.clip();
+}
+
+export function endRadarClip(env: RadarDrawEnv) {
+    env.ctx.restore();
+}
+
+export function drawPhosphorFade(env: RadarDrawEnv, fadeAlpha: number) {
+    const { ctx, w, h } = env;
+    ctx.fillStyle = `rgba(0,0,0,${fadeAlpha})`;
+    ctx.fillRect(0, 0, w, h);
+}
+
+export function drawBackgroundGlow(env: RadarDrawEnv) {
+    const { ctx, w, h, r } = env;
+    const g = ctx.createRadialGradient(w / 2, h / 2, r * 0.1, w / 2, h / 2, r);
+    g.addColorStop(0, "rgba(0,255,102,0.1)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+}
+
+export function drawGrid(env: RadarDrawEnv, rings: number, tickCount: number) {
+    const { ctx, w, h, r } = env;
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+
+    ctx.strokeStyle = "rgba(0,255,102,0.18)";
+    ctx.lineWidth = 1;
+
+    for (let i = 1; i <= rings; i++) {
+        ctx.beginPath();
+        ctx.arc(0, 0, (r * i) / rings, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+
+    ctx.beginPath();
+    ctx.moveTo(-r, 0);
+    ctx.lineTo(r, 0);
+    ctx.moveTo(0, -r);
+    ctx.lineTo(0, r);
+    ctx.stroke();
+
+    ctx.strokeStyle = "rgba(0,255,102,0.22)";
+    for (let i = 0; i < tickCount; i++) {
+        const a = (i / tickCount) * Math.PI * 2;
+        const x1 = Math.cos(a) * (r - 6);
+        const y1 = Math.sin(a) * (r - 6);
+        const x2 = Math.cos(a) * r;
+        const y2 = Math.sin(a) * r;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+    }
+
+    ctx.restore();
+}
+
+export function drawSweep(env: RadarDrawEnv, angle: number, intensity: number, spreadRad: number) {
+    const { ctx, w, h, r } = env;
+
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+
+    const wedgeAlpha = 0.22 * intensity;
+    const bloomAlpha = 0.18 * intensity;
+    const lineAlpha = 0.55 * intensity;
+
+    const grad = ctx.createRadialGradient(0, 0, r * 0.05, 0, 0, r);
+    grad.addColorStop(0, `rgba(140,255,170,${wedgeAlpha})`);
+    grad.addColorStop(1, "rgba(0,255,102,0)");
+    ctx.fillStyle = grad;
+
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, r, angle - spreadRad, angle);
+    ctx.closePath();
+    ctx.fill();
+
+    // bloom line (soft)
+    ctx.strokeStyle = `rgba(120,255,170,${bloomAlpha})`;
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+    ctx.stroke();
+
+    // sharp line (existing)
+    ctx.strokeStyle = `rgba(170,255,200,${lineAlpha})`;
+    ctx.lineWidth = 2;
+
+    ctx.restore();
+}
+
+export function drawCenterMarker(env: RadarDrawEnv) {
+    const { ctx, w, h } = env;
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+
+    ctx.strokeStyle = "rgba(0,255,102,0.35)";
+    ctx.lineWidth = 1;
+
+    ctx.beginPath();
+    ctx.moveTo(-8, 0);
+    ctx.lineTo(8, 0);
+    ctx.moveTo(0, -8);
+    ctx.lineTo(0, 8);
+    ctx.stroke();
+
+    ctx.restore();
+}
+
+export function drawNoiseOverlay(env: RadarDrawEnv, opacity = 0.05) {
+    const { ctx, w, h } = env;
+    const noise = createNoiseTexture();
+
+    if (!noise) return;
+
+    ctx.save();
+    ctx.globalAlpha = opacity;
+    // subtle green tint by blending mode
+    ctx.globalCompositeOperation = "soft-light";
+
+    const pattern = ctx.createPattern(noise, "repeat");
+    if (pattern) {
+        ctx.fillStyle = pattern;
+        ctx.fillRect(0, 0, w, h);
+    }
+
+    ctx.restore();
+}
+
+export function createNoiseTexture(size = 128) {
+    const canvas = document.createElement("canvas");
+    canvas.width = size;
+    canvas.height = size;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+
+    const img = ctx.createImageData(size, size);
+    for (let i = 0; i < img.data.length; i += 4) {
+        const v = Math.floor(Math.random() * 255);
+        img.data[i] = v;
+        img.data[i + 1] = v;
+        img.data[i + 2] = v;
+        img.data[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+
+    return canvas;
+}
