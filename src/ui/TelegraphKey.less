@@ -1,0 +1,40 @@
+@import "../styles/tokens.less";
+
+.key {
+  width: 170px;
+  border-radius: @radiusPanel;
+  background: @metalDark;
+  border: 1px solid @line;
+  box-shadow: @insetDeep;
+  padding: 14px;
+
+  .key-label {
+    font-family: @mono;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: @mutedGreen;
+    margin-bottom: 12px;
+  }
+
+  .key-button {
+    width: 86px;
+    height: 86px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%,
+    rgba(255,255,255,0.10) 0%,
+    rgba(255,255,255,0.02) 35%,
+    rgba(0,0,0,0.35) 100%);
+    border: 1px solid @line;
+    box-shadow:
+            0 10px 18px rgba(0,0,0,0.55),
+            inset 0 2px 10px rgba(255,255,255,0.05);
+    transition: transform 70ms ease-out, box-shadow 70ms ease-out;
+  }
+
+  .pressed {
+    transform: translateY(3px);
+    box-shadow:
+            0 6px 12px rgba(0,0,0,0.45),
+            inset 0 2px 10px rgba(255,255,255,0.04);
+  }
+}

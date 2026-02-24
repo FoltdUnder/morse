@@ -1,0 +1,31 @@
+@import "../styles/tokens.less";
+
+.panel {
+  width: 100%;
+  height: 100%;
+  border-radius: @radiusPanel;
+  background: @metal;
+  box-shadow: @shadowPanel, @insetSoft;
+  padding: @panelPad;
+  display: flex;
+  gap: @gap;
+  align-items: center;
+}
+
+.panel-left,
+.panel-center,
+.panel-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 33%;
+}
+
+.panel-left {
+  align-items: flex-start;
+}
+
+.panel-center,
+.panel-right {
+  align-items: stretch;
+}

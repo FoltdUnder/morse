@@ -1,0 +1,47 @@
+@import "../styles/tokens.less";
+
+.screen {
+  height: 100%;
+  background: @bg;
+  padding: @screenPad;
+  display: flex;
+  flex-direction: column;
+  gap: @gap;
+  position: relative;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(80% 70% at 40% 35%,
+  rgba(0,0,0,0) 0%,
+  rgba(0,0,0,0.28) 65%,
+  rgba(0,0,0,0.55) 100%);
+  opacity: 0.75;
+}
+
+.radar-area {
+  flex: 0 0 70%;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: @gap;
+  min-height: 0;
+  z-index: 1;
+}
+
+.radar-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.right-void { border-radius: @radiusPanel; }
+
+.panel-area {
+  flex: 0 0 30%;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  z-index: 1;
+}

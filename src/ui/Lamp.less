@@ -1,0 +1,33 @@
+@import "../styles/tokens.less";
+
+.lamp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  .lamp-bulb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid @line;
+    background: fade(@radarGreen, 60%);
+    box-shadow: 0 0 12px fade(@radarGreen, 30%);
+  }
+
+  &.tx .lamp-bulb {
+    background: lighten(@radarGreen, 10%);
+    box-shadow: 0 0 18px fade(@radarGreen, 50%);
+  }
+
+  &.error .lamp-bulb {
+    background: @warningRed;
+    box-shadow: 0 0 18px fade(@warningRed, 60%);
+  }
+
+  .lamp-label {
+    font-family: @mono;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: @mutedGreen;
+  }
+}

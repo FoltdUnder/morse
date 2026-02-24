@@ -1,0 +1,62 @@
+@import "../styles/tokens.less";
+
+.radar-frame {
+  width: min(560px, 48vw);
+  aspect-ratio: 1 / 1;
+  border-radius: @radiusFrame;
+  background: @metal;
+  box-shadow: @shadowPanel, @insetDeep;
+  padding: 16px;
+}
+
+.radar-inner {
+  height: 100%;
+  border-radius: @radiusFrame;
+  background: @metalDark;
+  box-shadow: @insetDeep;
+  padding: 14px;
+}
+
+.glass-rim {
+  height: 100%;
+  border-radius: 999px;
+  background: radial-gradient(circle at 40% 35%,
+  rgba(255,255,255,0.05) 0%,
+  rgba(255,255,255,0.015) 35%,
+  rgba(0,0,0,0.45) 100%);
+  box-shadow: @rimShadow;
+  padding: 12px;
+}
+
+.radar-surface {
+  height: 100%;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 50%,
+  rgba(0,40,20,0.75) 0%,
+  rgba(0,12,8,0.95) 55%,
+  rgba(0,0,0,1) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.radar-placeholder {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 50%,
+  rgba(0,255,102,0.06) 0%,
+  rgba(0,0,0,0) 60%);
+}
+
+.radar-reflection {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  background: radial-gradient(60% 45% at 25% 20%,
+  rgba(255,255,255,0.10) 0%,
+  rgba(255,255,255,0.03) 30%,
+  rgba(255,255,255,0) 65%);
+  opacity: 0.55;
+  mix-blend-mode: screen;
+}

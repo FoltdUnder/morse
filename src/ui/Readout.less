@@ -1,0 +1,30 @@
+@import "../styles/tokens.less";
+
+.readout {
+  border-radius: @radiusReadout;
+  background: @recess;
+  border: 1px solid @line;
+  box-shadow: @insetDeep;
+  padding: 12px 14px;
+}
+
+.readout-label {
+  font-family: @mono;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: @mutedGreen;
+  margin-bottom: 8px;
+}
+
+.readout-value {
+  font-family: @mono;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: @radarGreen;
+  text-shadow: 0 0 10px @glow;
+
+  &.dim {
+    color: fade(@radarGreen, 70%);
+    text-shadow: 0 0 8px fade(@radarGreen, 20%);
+  }
+}
