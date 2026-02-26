@@ -140,24 +140,6 @@ export function drawSweep(env: RadarDrawEnv, angle: number, intensity: number, s
     ctx.restore();
 }
 
-export function drawCenterMarker(env: RadarDrawEnv) {
-    const { ctx, w, h } = env;
-    ctx.save();
-    ctx.translate(w / 2, h / 2);
-
-    ctx.strokeStyle = "rgba(0,255,102,0.35)";
-    ctx.lineWidth = 1;
-
-    ctx.beginPath();
-    ctx.moveTo(-8, 0);
-    ctx.lineTo(8, 0);
-    ctx.moveTo(0, -8);
-    ctx.lineTo(0, 8);
-    ctx.stroke();
-
-    ctx.restore();
-}
-
 export function drawNoiseOverlay(env: RadarDrawEnv, opacity = 0.05) {
     const { ctx, w, h } = env;
     const noise = createNoiseTexture();
