@@ -1,10 +1,8 @@
 import * as React from "react";
 
 export type Ship = {
-    id: string;
-    angle: number;   // radians
-    radius: number;  // 1.0 at spawn, moves toward 0
-    speed: number;   // radius units per second
+    sectorIndex: number; // 0..tickCount-1
+    ring: number;        // 1..rings
 };
 
 export type GameState = {
@@ -31,6 +29,10 @@ export type GameAction =
 export type RadarProps = {
     shipRef: React.RefObject<Ship> | null;
     sweepAngleRef: React.RefObject<number>;
+    lockedRef: React.RefObject<LockedContact | null>;
+    targetRef: React.RefObject<string | null>;
+    greenPulseRef: React.RefObject<number>;
+    redFlickerRef: React.RefObject<number>;
 };
 
 export type ControlPanelProps = {
@@ -46,16 +48,17 @@ export type TelegraphKeyProps = {
     onPointerUp: (now: number) => void;
 };
 
-export type BlipState = {
-    intensity: number;
-    lastNow: number;
-    isTouched: boolean;
-    shipId: string | null;
-};
-
 export type RadarDrawEnv = {
     ctx: CanvasRenderingContext2D;
     w: number;
     h: number;
     r: number;
+};
+
+export type LockedContact = {
+    sectorIndex: number;
+    ring: number;
+    angle: number;   // snapshot for drawing
+    radius: number;  // snapshot for drawing
+    coord: string;   // "B3"
 };

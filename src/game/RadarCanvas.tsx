@@ -1,32 +1,30 @@
 import { useEffect, useRef } from "react";
 import "./RadarCanvas.less";
 import {
+    beginRadarClip,
+    cellToCoord,
+    cellToPolar,
     createIntensityModulator,
     defaultRadarConfig,
-    beginRadarClip,
-    endRadarClip,
     drawBackgroundGlow,
     drawGrid,
-    drawPhosphorFade,
-    drawSweep,
-    setupCanvas,
+    drawGreenPulseOverlay,
+    drawLockedContact,
     drawNoiseOverlay,
-    drawShipBlipAfterglow,
-    drawSectorLettersInSectors,
+    drawPhosphorFade,
+    drawRedFlickerOverlay,
     drawRingNumbers,
+    drawSweep,
+    endRadarClip,
+    isSweepHit,
+    setupCanvas,
 } from "./helpers";
-import type {RadarDrawEnv, RadarProps} from "./models";
+import type { RadarDrawEnv, RadarProps } from "./models";
 
-
-export function RadarCanvas({shipRef, sweepAngleRef}: RadarProps) {
+export function RadarCanvas({shipRef, sweepAngleRef, lockedRef, targetRef, greenPulseRef, redFlickerRef}: RadarProps) {
     const ref = useRef<HTMLCanvasElement | null>(null);
-
-    const blipRef = useRef({
-        intensity: 0,
-        lastNow: 0,
-        isTouched: false,
-        shipId: null,
-    });
+    const hitEdgeRef = useRef(false); // rising-edge detector
+    const contactFlashRef = useRef(0); // 0..1
 
     useEffect(() => {
         const canvas = ref.current;
@@ -55,21 +53,62 @@ export function RadarCanvas({shipRef, sweepAngleRef}: RadarProps) {
 
             const env: RadarDrawEnv = { ctx, w, h, r };
 
+            // decay feedback refs
+            greenPulseRef.current = Math.max(0, greenPulseRef.current - dt * 3);
+            redFlickerRef.current = Math.max(0, redFlickerRef.current - dt * 8);
+
             angle += sweepSpeed * dt;
             sweepAngleRef.current = angle;
 
+            // ship lives in a cell; compute its polar position for sweep-hit test
+            const ship = shipRef!.current;
+            const shipPolar = cellToPolar(ship.sectorIndex, ship.ring, r, cfg.rings, cfg.tickCount);
 
+            const hit = isSweepHit(shipPolar.angle, angle, cfg.sweepSpreadRad);
+
+            // lock contact on sweep hit (once), only if nothing locked currently
+            if (hit && !hitEdgeRef.current && !lockedRef.current) {
+                const coord = cellToCoord(ship.sectorIndex, ship.ring, cfg.sectorLetters);
+                lockedRef.current = {
+                    sectorIndex: ship.sectorIndex,
+                    ring: ship.ring,
+                    angle: shipPolar.angle,
+                    radius: shipPolar.radius,
+                    coord,
+                };
+                targetRef.current = coord;
+            }
+            hitEdgeRef.current = hit;
+
+            // decay the flash
+            contactFlashRef.current = Math.max(0, contactFlashRef.current - dt * 2);
+
+            // if sweep passes over the ship cell, recharge flash
+            if (hit) {
+                contactFlashRef.current = 1;
+            }
+
+            // draw
             drawPhosphorFade(env, cfg.fadeAlpha);
             drawBackgroundGlow(env);
-            beginRadarClip(env);
-            drawGrid(env, cfg.rings, cfg.tickCount);
-            drawSweep(env, angle, intensity.update(now, dt), cfg.sweepSpreadRad);
 
-            if (shipRef?.current) {
-                drawShipBlipAfterglow(env, shipRef.current, angle, cfg.sweepSpreadRad, now, blipRef.current);
+            beginRadarClip(env);
+
+            drawGrid(env, cfg.rings, cfg.tickCount);
+
+            const baseIntensity = intensity.update(now, dt);
+            const pulseBoost = 1 + 0.25 * greenPulseRef.current;
+            drawSweep(env, angle, baseIntensity * pulseBoost, cfg.sweepSpreadRad);
+
+            if (lockedRef.current) {
+                drawLockedContact(env, lockedRef.current, contactFlashRef.current);
             }
-            drawSectorLettersInSectors(env, cfg.tickCount, cfg.sectorLetters);
-            drawRingNumbers(env,cfg.rings);
+
+            drawRingNumbers(env, cfg.rings);
+
+            // feedback overlays
+            drawGreenPulseOverlay(env, greenPulseRef.current);
+            drawRedFlickerOverlay(env, redFlickerRef.current);
 
             drawNoiseOverlay(env);
 
@@ -78,7 +117,7 @@ export function RadarCanvas({shipRef, sweepAngleRef}: RadarProps) {
             raf = requestAnimationFrame(loop);
         };
 
-        // one-time clear
+        // initial clear
         ctx.fillStyle = "rgba(0,0,0,1)";
         ctx.fillRect(0, 0, canvas.clientWidth, canvas.clientHeight);
 

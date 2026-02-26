@@ -51,3 +51,33 @@
   opacity: 0.55;
   mix-blend-mode: screen;
 }
+
+.rim-layer {
+  position: relative;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.radar-surface {
+  height: 100%;
+  border-radius: 999px;
+  position: relative;
+  overflow: hidden; // keep this for the canvas + reflection
+}
+
+.radar-labels {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  pointer-events: none;
+  font-size: 16px;
+}
+
+.radar-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font: 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: rgba(180, 255, 210, 0.85);
+  text-shadow: 0 0 10px rgba(0, 255, 102, 0.45);
+  user-select: none;
+}
