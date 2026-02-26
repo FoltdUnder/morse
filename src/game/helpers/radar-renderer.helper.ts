@@ -1,6 +1,6 @@
-import type {RadarConfig, RadarDrawEnv} from "../models";
-import {ROTATION_SPEED} from "../constants";
-import {clamp} from "./basic.helper.ts";
+import type { RadarConfig, RadarDrawEnv } from "../models";
+import { ROTATION_SPEED } from "../constants";
+import { clamp } from "./basic.helper.ts";
 
 export const defaultRadarConfig: RadarConfig = {
     rotationSeconds: ROTATION_SPEED,
@@ -73,26 +73,23 @@ export function drawGrid(env: RadarDrawEnv, rings: number, tickCount: number) {
     ctx.save();
     ctx.translate(w / 2, h / 2);
 
+    // rings
     ctx.strokeStyle = "rgba(0,255,102,0.18)";
     ctx.lineWidth = 1;
-
     for (let i = 1; i <= rings; i++) {
         ctx.beginPath();
         ctx.arc(0, 0, (r * i) / rings, 0, Math.PI * 2);
         ctx.stroke();
     }
 
+    // sector spokes
     for (let i = 0; i < tickCount; i++) {
-        const a = (i / tickCount) * Math.PI * 2 - Math.PI / 2; // align with labels: A at top
+        const a = (i / tickCount) * Math.PI * 2 - Math.PI / 2;
         const x = Math.cos(a) * r;
         const y = Math.sin(a) * r;
 
-        // slightly emphasize the “cardinal” spokes (every tickCount/4)
-        const isMajor = (i % (tickCount / 4)) === 0; // works nicely for 8, 12
-        ctx.strokeStyle = isMajor
-            ? "rgba(0,255,102,0.20)"
-            : "rgba(0,255,102,0.10)";
-
+        const isMajor = tickCount % 4 === 0 ? (i % (tickCount / 4)) === 0 : false;
+        ctx.strokeStyle = isMajor ? "rgba(0,255,102,0.20)" : "rgba(0,255,102,0.10)";
         ctx.lineWidth = isMajor ? 1.5 : 1;
 
         ctx.beginPath();
@@ -104,38 +101,35 @@ export function drawGrid(env: RadarDrawEnv, rings: number, tickCount: number) {
     ctx.restore();
 }
 
-export function drawSectorLettersInSectors(
+export function drawRingNumbers(
     env: RadarDrawEnv,
-    tickCount: number,
-    letters = "ABCDEFGH",
-    radiusFactor = 0.95, // how deep inside the radar
+    rings: number,
+    ringLabels: (string | number)[] = Array.from({ length: rings }, (_, i) => i + 1)
 ) {
     const { ctx, w, h, r } = env;
 
     ctx.save();
     ctx.translate(w / 2, h / 2);
 
-    const rr = r * radiusFactor;
-    const sectorSize = (Math.PI * 2) / tickCount;
-
     ctx.font = "14px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    for (let i = 0; i < tickCount; i++) {
-        // center of the sector, aligned with your grid spokes (first letter at top)
-        const mid = i * sectorSize + sectorSize / 2 - Math.PI / 2;
+    // small offset so text sits near each ring line
+    const theta = 0;
 
-        const x = Math.cos(mid) * rr;
-        const y = Math.sin(mid) * rr;
+    for (let i = 1; i <= rings; i++) {
+        const rr = (r * i) / rings;
+        const x = Math.cos(theta) * rr - 10;
+        const y = Math.sin(theta) * rr + 10;
 
-        const ch = letters[i] ?? "?";
+        const label = ringLabels[i - 1] ?? i;
+        const text = String(label);
 
-        // text with soft glow
-        ctx.shadowColor = "rgba(0,255,102,0.45)";
+        ctx.shadowColor = "rgba(0,255,102,0.35)";
         ctx.shadowBlur = 6;
-        ctx.fillStyle = "rgba(180,255,210,0.75)";
-        ctx.fillText(ch, x, y);
+        ctx.fillStyle = "rgba(180,255,210,0.70)";
+        ctx.fillText(text, x, y);
     }
 
     ctx.restore();
@@ -162,7 +156,7 @@ export function drawSweep(env: RadarDrawEnv, angle: number, intensity: number, s
     ctx.closePath();
     ctx.fill();
 
-    // bloom line (soft)
+    // bloom line
     ctx.strokeStyle = `rgba(120,255,170,${bloomAlpha})`;
     ctx.lineWidth = 6;
     ctx.beginPath();
@@ -170,44 +164,13 @@ export function drawSweep(env: RadarDrawEnv, angle: number, intensity: number, s
     ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
     ctx.stroke();
 
-    // sharp line (existing)
+    // sharp line
     ctx.strokeStyle = `rgba(170,255,200,${lineAlpha})`;
     ctx.lineWidth = 2;
-
-    ctx.restore();
-}
-
-export function drawRingNumbers(
-    env: RadarDrawEnv,
-    rings: number,
-    ringLabels: (string | number)[] = Array.from({ length: rings }, (_, i) => i + 1),
-) {
-    const { ctx, w, h, r } = env;
-
-    ctx.save();
-    ctx.translate(w / 2, h / 2);
-
-    ctx.font = "12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-
-    // fixed angle on the ring (bottom-left). Always inside the radar circle.
-    const theta = 0; // 0°
-
-    for (let i = 1; i <= rings; i++) {
-        const rr = (r * i) / rings;
-        const x = Math.cos(theta) * rr - 10;
-        const y = Math.sin(theta) * rr + 10;
-
-        const label = ringLabels[i - 1] ?? i;
-        const text = String(label);
-
-        // text
-        ctx.shadowColor = "rgba(0,255,102,0.35)";
-        ctx.shadowBlur = 6;
-        ctx.fillStyle = "rgba(180,255,210,0.70)";
-        ctx.fillText(text, x, y);
-    }
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+    ctx.stroke();
 
     ctx.restore();
 }
@@ -215,12 +178,10 @@ export function drawRingNumbers(
 export function drawNoiseOverlay(env: RadarDrawEnv, opacity = 0.05) {
     const { ctx, w, h } = env;
     const noise = createNoiseTexture();
-
     if (!noise) return;
 
     ctx.save();
     ctx.globalAlpha = opacity;
-    // subtle green tint by blending mode
     ctx.globalCompositeOperation = "soft-light";
 
     const pattern = ctx.createPattern(noise, "repeat");
@@ -228,7 +189,6 @@ export function drawNoiseOverlay(env: RadarDrawEnv, opacity = 0.05) {
         ctx.fillStyle = pattern;
         ctx.fillRect(0, 0, w, h);
     }
-
     ctx.restore();
 }
 
@@ -248,6 +208,105 @@ export function createNoiseTexture(size = 128) {
         img.data[i + 3] = 255;
     }
     ctx.putImageData(img, 0, 0);
-
     return canvas;
+}
+
+export function cellToCoord(sectorIndex: number, ring: number, letters = "ABCDEFGH") {
+    return `${letters[sectorIndex] ?? "?"}${ring}`;
+}
+
+export function cellToPolar(
+    sectorIndex: number,
+    ring: number,
+    envR: number,
+    rings: number,
+    tickCount: number
+) {
+    const sectorSize = (Math.PI * 2) / tickCount;
+
+    // center of sector; A at top
+    const angle = sectorIndex * sectorSize + sectorSize / 2 - Math.PI / 2;
+
+    // center of ring band
+    const band = envR / rings;
+    const radius = (ring - 0.5) * band;
+
+    return { angle, radius };
+}
+
+function angleDiff(a: number, b: number) {
+    const d = ((a - b + Math.PI) % (Math.PI * 2)) - Math.PI;
+    return Math.abs(d);
+}
+
+export function isSweepHit(targetAngle: number, sweepAngle: number, spread: number) {
+    return angleDiff(sweepAngle, targetAngle) <= spread;
+}
+
+export function drawLockedContact(
+    env: RadarDrawEnv,
+    contact: { angle: number; radius: number },
+    flash: number // 0..1
+) {
+    const { ctx, w, h } = env;
+
+    const x = Math.cos(contact.angle) * contact.radius;
+    const y = Math.sin(contact.angle) * contact.radius;
+
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+
+    // --- base (bigger) dot ---
+    ctx.fillStyle = "rgba(180,255,210,0.65)";
+    ctx.beginPath();
+    ctx.arc(x, y, 10, 0, Math.PI * 2); // bigger than before
+    ctx.fill();
+
+    // --- afterglow / phosphor bloom on sweep hit ---
+    if (flash > 0) {
+        const t = flash;
+
+        // soft bloom
+        ctx.globalCompositeOperation = "screen";
+        ctx.fillStyle = `rgba(140,255,170,${0.18 * t})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 10 + (1 - t) * 18, 0, Math.PI * 2);
+        ctx.fill();
+
+        // expanding ring
+        ctx.strokeStyle = `rgba(140,255,170,${0.40 * t})`;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(x, y, 8 + (1 - t) * 20, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.globalCompositeOperation = "source-over";
+    }
+
+    ctx.restore();
+}
+
+// feedback overlays
+export function drawGreenPulseOverlay(env: RadarDrawEnv, t: number) {
+    if (t <= 0) return;
+    const { ctx, w, h } = env;
+
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    ctx.fillStyle = `rgba(0,255,102,${0.04 * t})`;
+    ctx.fillRect(0, 0, w, h);
+    ctx.restore();
+}
+
+export function drawRedFlickerOverlay(env: RadarDrawEnv, t: number) {
+    if (t <= 0) return;
+    const { ctx, w, h } = env;
+
+    const flick = (0.25 + Math.random() * 0.75) * t;
+
+    ctx.save();
+    ctx.globalCompositeOperation = "screen";
+    ctx.fillStyle = `rgba(255,60,60,${0.06 * flick})`;
+    ctx.fillRect(0, 0, w, h);
+    ctx.restore();
 }
