@@ -5,9 +5,10 @@ import {clamp} from "./basic.helper.ts";
 export const defaultRadarConfig: RadarConfig = {
     rotationSeconds: ROTATION_SPEED,
     fadeAlpha: 0.1,
-    rings: 5,
-    tickCount: 24,
+    rings: 4,
+    tickCount: 8,
     sweepSpreadRad: 0.22, // ~12°
+    sectorLetters: "ABCDEFGH",
 };
 
 export function setupCanvas(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
@@ -99,6 +100,39 @@ export function drawGrid(env: RadarDrawEnv, rings: number, tickCount: number) {
         ctx.moveTo(x1, y1);
         ctx.lineTo(x2, y2);
         ctx.stroke();
+    }
+
+    ctx.restore();
+}
+
+export function drawSectorLabels(
+    env: RadarDrawEnv,
+    tickCount: number,
+    letters = "ABCDEFGH",
+) {
+    const { ctx, w, h, r } = env;
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+
+    // draw INSIDE the circle so CSS overflow doesn't hide it
+    const inset = 14;
+    const rr = r - inset;
+
+    ctx.fillStyle = "rgba(180,255,210,0.75)";
+    ctx.font = "16px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    // subtle glow to survive reflection + fade
+    ctx.shadowColor = "rgba(0,255,102,0.45)";
+    ctx.shadowBlur = 6;
+
+    for (let i = 0; i < tickCount; i++) {
+        const a = (i / tickCount) * Math.PI * 2 - Math.PI / 2; // A at top
+        const x = Math.cos(a) * rr;
+        const y = Math.sin(a) * rr;
+        const ch = letters[i] ?? "?";
+        ctx.fillText(ch, x, y);
     }
 
     ctx.restore();

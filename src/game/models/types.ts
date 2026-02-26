@@ -19,6 +19,7 @@ export type RadarConfig = {
     rings: number;
     tickCount: number;
     sweepSpreadRad: number;
+    sectorLetters: string;
 };
 
 export type GameAction =

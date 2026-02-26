@@ -6,13 +6,12 @@ import {
     beginRadarClip,
     endRadarClip,
     drawBackgroundGlow,
-    drawCenterMarker,
     drawGrid,
     drawPhosphorFade,
     drawSweep,
     setupCanvas,
     drawNoiseOverlay,
-    drawShipBlipAfterglow,
+    drawShipBlipAfterglow, drawSectorLabels,
 } from "./helpers";
 import type {RadarDrawEnv, RadarProps} from "./models";
 
@@ -58,18 +57,19 @@ export function RadarCanvas({shipRef, sweepAngleRef}: RadarProps) {
             sweepAngleRef.current = angle;
 
 
-            beginRadarClip(env);
             drawPhosphorFade(env, cfg.fadeAlpha);
             drawBackgroundGlow(env);
+            beginRadarClip(env);
             drawGrid(env, cfg.rings, cfg.tickCount);
             drawSweep(env, angle, intensity.update(now, dt), cfg.sweepSpreadRad);
-            drawCenterMarker(env);
 
             if (shipRef?.current) {
                 drawShipBlipAfterglow(env, shipRef.current, angle, cfg.sweepSpreadRad, now, blipRef.current);
             }
+            drawSectorLabels(env, cfg.tickCount, cfg.sectorLetters)
 
             drawNoiseOverlay(env);
+
             endRadarClip(env);
 
             raf = requestAnimationFrame(loop);
