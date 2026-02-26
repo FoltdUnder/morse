@@ -1,5 +1,6 @@
-import type {RadarConfig} from "../models";
+import type {RadarConfig, RadarDrawEnv} from "../models";
 import {ROTATION_SPEED} from "../constants";
+import {clamp} from "./basic.helper.ts";
 
 export const defaultRadarConfig: RadarConfig = {
     rotationSeconds: ROTATION_SPEED,
@@ -8,17 +9,6 @@ export const defaultRadarConfig: RadarConfig = {
     tickCount: 24,
     sweepSpreadRad: 0.22, // ~12°
 };
-
-export type RadarDrawEnv = {
-    ctx: CanvasRenderingContext2D;
-    w: number;
-    h: number;
-    r: number;
-};
-
-function clamp(min: number, v: number, max: number) {
-    return Math.max(min, Math.min(v, max));
-}
 
 export function setupCanvas(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     const resize = () => {

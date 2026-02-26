@@ -39,3 +39,10 @@ export type BlipState = {
     isTouched: boolean;
     shipId: string | null;
 };
+
+export type RadarDrawEnv = {
+    ctx: CanvasRenderingContext2D;
+    w: number;
+    h: number;
+    r: number;
+};
