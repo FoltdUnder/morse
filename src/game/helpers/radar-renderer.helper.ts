@@ -131,20 +131,11 @@ export function drawSectorLettersInSectors(
 
         const ch = letters[i] ?? "?";
 
-        //// subtle backplate (helps readability)
-        //ctx.fillStyle = "rgba(0,0,0,0.35)";
-        //ctx.beginPath();
-        //ctx.arc(x, y, 10, 0, Math.PI * 2);
-        //ctx.fill();
-
         // text with soft glow
         ctx.shadowColor = "rgba(0,255,102,0.45)";
         ctx.shadowBlur = 6;
         ctx.fillStyle = "rgba(180,255,210,0.75)";
         ctx.fillText(ch, x, y);
-
-        // reset glow per-iteration (optional)
-        ctx.shadowBlur = 0;
     }
 
     ctx.restore();
@@ -182,6 +173,41 @@ export function drawSweep(env: RadarDrawEnv, angle: number, intensity: number, s
     // sharp line (existing)
     ctx.strokeStyle = `rgba(170,255,200,${lineAlpha})`;
     ctx.lineWidth = 2;
+
+    ctx.restore();
+}
+
+export function drawRingNumbers(
+    env: RadarDrawEnv,
+    rings: number,
+    ringLabels: (string | number)[] = Array.from({ length: rings }, (_, i) => i + 1),
+) {
+    const { ctx, w, h, r } = env;
+
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+
+    ctx.font = "12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    // fixed angle on the ring (bottom-left). Always inside the radar circle.
+    const theta = 0; // 0°
+
+    for (let i = 1; i <= rings; i++) {
+        const rr = (r * i) / rings;
+        const x = Math.cos(theta) * rr - 10;
+        const y = Math.sin(theta) * rr + 10;
+
+        const label = ringLabels[i - 1] ?? i;
+        const text = String(label);
+
+        // text
+        ctx.shadowColor = "rgba(0,255,102,0.35)";
+        ctx.shadowBlur = 6;
+        ctx.fillStyle = "rgba(180,255,210,0.70)";
+        ctx.fillText(text, x, y);
+    }
 
     ctx.restore();
 }
