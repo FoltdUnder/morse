@@ -82,23 +82,22 @@ export function drawGrid(env: RadarDrawEnv, rings: number, tickCount: number) {
         ctx.stroke();
     }
 
-    ctx.beginPath();
-    ctx.moveTo(-r, 0);
-    ctx.lineTo(r, 0);
-    ctx.moveTo(0, -r);
-    ctx.lineTo(0, r);
-    ctx.stroke();
-
-    ctx.strokeStyle = "rgba(0,255,102,0.22)";
     for (let i = 0; i < tickCount; i++) {
-        const a = (i / tickCount) * Math.PI * 2;
-        const x1 = Math.cos(a) * (r - 6);
-        const y1 = Math.sin(a) * (r - 6);
-        const x2 = Math.cos(a) * r;
-        const y2 = Math.sin(a) * r;
+        const a = (i / tickCount) * Math.PI * 2 - Math.PI / 2; // align with labels: A at top
+        const x = Math.cos(a) * r;
+        const y = Math.sin(a) * r;
+
+        // slightly emphasize the “cardinal” spokes (every tickCount/4)
+        const isMajor = (i % (tickCount / 4)) === 0; // works nicely for 8, 12, etc.
+        ctx.strokeStyle = isMajor
+            ? "rgba(0,255,102,0.20)"
+            : "rgba(0,255,102,0.10)";
+
+        ctx.lineWidth = isMajor ? 1.5 : 1;
+
         ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
+        ctx.moveTo(0, 0);
+        ctx.lineTo(x, y);
         ctx.stroke();
     }
 
