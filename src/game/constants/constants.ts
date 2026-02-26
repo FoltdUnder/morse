@@ -8,3 +8,7 @@ export const SHIP_SPEED = 0.01;
 /* Radar **/
 export const ROTATION_SPEED = 3;
 
+/* Input **/
+export const DOT_THRESHOLD_MS = 180; // < = dot, > = dash (tune later)
+export const MAX_PRESS_MS = 2000;    // safety clamp (optional)
+

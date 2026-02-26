@@ -1,10 +1,19 @@
 import "./TelegraphKey.less";
+import type {TelegraphKeyProps} from "../game/models";
 
-export function TelegraphKey({ pressed }: { pressed: boolean }) {
+export function TelegraphKey({ isKeyDown, onPointerDown, onPointerUp }: TelegraphKeyProps) {
     return (
         <div className="key">
             <div className="key-label">KEY</div>
-            <div className={`key-button ${pressed ? "pressed" : ""}`} />
+            <div className={`key-button ${isKeyDown ? "pressed" : ""}`}
+                 onPointerDown={(e) => {
+                     e.currentTarget.setPointerCapture(e.pointerId);
+                     onPointerDown();
+                 }}
+                 onPointerUp={() => onPointerUp()}
+                 onPointerLeave={() => onPointerUp()}
+                 onPointerCancel={() => onPointerUp()}
+            />
         </div>
     );
 }

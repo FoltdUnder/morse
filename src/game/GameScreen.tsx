@@ -3,13 +3,67 @@ import { RadarFrame } from "./RadarFrame";
 import { ControlPanel } from "./ControlPanel";
 import type {Ship} from "./models";
 import {useEffect, useRef, useState} from "react";
-import {HIT_RADIUS, START_LIVES} from "./constants";
-import {spawnShip} from "./helpers";
+import {HIT_RADIUS, START_LIVES, DOT_THRESHOLD_MS, MAX_PRESS_MS} from "./constants";
+import {clamp, spawnShip} from "./helpers";
 
 export function GameScreen() {
+    const [lives, setLives] = useState(START_LIVES);
+
     const shipRef = useRef<Ship>(spawnShip());
     const sweepAngleRef = useRef(0);
-    const [lives, setLives] = useState(START_LIVES);
+
+    const [isKeyDown, setIsKeyDown] = useState(false);
+    const [morseBuffer, setMorseBuffer] = useState<string>("");
+    const pressStartRef = useRef<number | null>(null);
+
+    const onPointerDown = () => startPress();
+    const onPointerUp = () => endPress();
+
+    const startPress = () => {
+        // ignore repeats
+        if (pressStartRef.current != null) return;
+        pressStartRef.current = performance.now();
+        setIsKeyDown(true);
+    };
+    const endPress = () => {
+        if (pressStartRef.current == null) return;
+
+        const duration = clamp(performance.now() - pressStartRef.current, 0, MAX_PRESS_MS);
+        pressStartRef.current = null;
+        setIsKeyDown(false);
+
+        const symbol = duration <= DOT_THRESHOLD_MS ? "." : "-";
+        setMorseBuffer((s) => s + symbol);
+    };
+
+    useEffect(() => {
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.code !== "Space") return;
+            // prevent page scroll
+            e.preventDefault();
+            if (e.repeat) return;
+            startPress();
+        };
+
+        const onKeyUp = (e: KeyboardEvent) => {
+            console.log('keyUp', e.code);
+            if (e.code !== "Space") return;
+            e.preventDefault();
+            endPress();
+        };
+        const blur = () => endPress();
+
+        window.addEventListener("keydown", onKeyDown, { passive: false });
+        window.addEventListener("keyup", onKeyUp, { passive: false });
+        window.removeEventListener("blur", blur);
+
+        return () => {
+            window.removeEventListener("keydown", onKeyDown);
+            window.removeEventListener("keyup", onKeyUp);
+            window.removeEventListener("blur", blur);
+        };
+    }, []);
+
 
     useEffect(() => {
         let last = performance.now();
@@ -39,12 +93,21 @@ export function GameScreen() {
             <div className="vignette" />
             <div className="radar-area">
                 <div className="radar-wrap">
-                    <RadarFrame shipRef={shipRef} lives={lives} sweepAngleRef={sweepAngleRef} />
+                    <RadarFrame shipRef={shipRef}
+                                sweepAngleRef={sweepAngleRef}
+                    />
                 </div>
-                <div className="right-void" />
+                <div className="right-void">
+                    morseBuffer {morseBuffer}
+                </div>
             </div>
             <div className="panel-area">
-                <ControlPanel />
+                <ControlPanel
+                    isKeyDown={isKeyDown}
+                    lives={lives}
+                    onPointerDown={onPointerDown}
+                    onPointerUp={onPointerUp}
+                />
             </div>
         </div>
     );

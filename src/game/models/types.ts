@@ -30,7 +30,19 @@ export type GameAction =
 export type RadarProps = {
     shipRef: React.RefObject<Ship> | null;
     sweepAngleRef: React.RefObject<number>;
+};
+
+export type ControlPanelProps = {
+    isKeyDown: boolean;
     lives: number;
+    onPointerDown: () => void;
+    onPointerUp: () => void;
+};
+
+export type TelegraphKeyProps = {
+    isKeyDown: boolean;
+    onPointerDown: () => void;
+    onPointerUp: () => void;
 };
 
 export type BlipState = {

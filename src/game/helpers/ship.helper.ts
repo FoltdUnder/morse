@@ -1,6 +1,5 @@
 import { SHIP_SPEED, SPAWN_RADIUS } from '../constants';
-import type {BlipState, Ship} from '../models';
-import type {RadarDrawEnv} from "./radar-renderer.helper.ts";
+import type {BlipState, Ship, RadarDrawEnv} from '../models';
 
 export function makeId(): string {
     return Math.random().toString(16).slice(2) + Date.now().toString(16);
@@ -14,14 +13,6 @@ export function spawnShip(): Ship {
         radius: SPAWN_RADIUS,
         speed: SHIP_SPEED,
     };
-}
-
-export function drawLives(env: RadarDrawEnv, lives: number) {
-    const { ctx } = env;
-    ctx.save();
-    ctx.font = "14px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
-    ctx.fillText(`Lives: ${lives}`, 16, 24);
-    ctx.restore();
 }
 
 function angleDiff(a: number, b: number) {
