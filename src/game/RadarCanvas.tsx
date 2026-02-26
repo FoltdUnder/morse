@@ -11,11 +11,25 @@ import {
     drawPhosphorFade,
     drawSweep,
     setupCanvas,
-    type RadarDrawEnv, drawNoiseOverlay,
-} from "./radar/renderer";
+    type RadarDrawEnv, drawNoiseOverlay, drawLives, drawShipBlipAfterglow,
+} from "./helpers";
+import type {RadarProps} from "./models";
 
-export function RadarCanvas() {
+
+export function RadarCanvas({shipRef, lives, sweepAngleRef}: RadarProps) {
     const ref = useRef<HTMLCanvasElement | null>(null);
+    const livesRef = useRef(lives);
+
+    const blipRef = useRef({
+        intensity: 0,
+        lastNow: 0,
+        isTouched: false,
+        shipId: null,
+    });
+
+    useEffect(() => {
+        livesRef.current = lives;
+    }, [lives]);
 
     useEffect(() => {
         const canvas = ref.current;
@@ -45,6 +59,8 @@ export function RadarCanvas() {
             const env: RadarDrawEnv = { ctx, w, h, r };
 
             angle += sweepSpeed * dt;
+            sweepAngleRef.current = angle;
+
 
             beginRadarClip(env);
             drawPhosphorFade(env, cfg.fadeAlpha);
@@ -52,6 +68,13 @@ export function RadarCanvas() {
             drawGrid(env, cfg.rings, cfg.tickCount);
             drawSweep(env, angle, intensity.update(now, dt), cfg.sweepSpreadRad);
             drawCenterMarker(env);
+
+            if (shipRef?.current) {
+                drawShipBlipAfterglow(env, shipRef.current, angle, cfg.sweepSpreadRad, now, blipRef.current);
+            }
+
+            drawLives(env, livesRef.current);
+
             drawNoiseOverlay(env);
             endRadarClip(env);
 

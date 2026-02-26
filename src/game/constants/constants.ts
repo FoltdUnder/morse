@@ -1,0 +1,10 @@
+/* Game constants **/
+export const START_LIVES = 3;
+export const SPAWN_RADIUS = 1.0;
+export const HIT_RADIUS = 0.03;
+export const SHIP_SPEED = 0.01;
+
+
+/* Radar **/
+export const ROTATION_SPEED = 3;
+

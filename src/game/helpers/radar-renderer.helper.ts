@@ -1,13 +1,8 @@
-export type RadarConfig = {
-    rotationSeconds: number;
-    fadeAlpha: number;
-    rings: number;
-    tickCount: number;
-    sweepSpreadRad: number;
-};
+import type {RadarConfig} from "../models";
+import {ROTATION_SPEED} from "../constants";
 
 export const defaultRadarConfig: RadarConfig = {
-    rotationSeconds: 5,
+    rotationSeconds: ROTATION_SPEED,
     fadeAlpha: 0.1,
     rings: 5,
     tickCount: 24,
