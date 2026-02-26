@@ -88,7 +88,7 @@ export function drawGrid(env: RadarDrawEnv, rings: number, tickCount: number) {
         const y = Math.sin(a) * r;
 
         // slightly emphasize the “cardinal” spokes (every tickCount/4)
-        const isMajor = (i % (tickCount / 4)) === 0; // works nicely for 8, 12, etc.
+        const isMajor = (i % (tickCount / 4)) === 0; // works nicely for 8, 12
         ctx.strokeStyle = isMajor
             ? "rgba(0,255,102,0.20)"
             : "rgba(0,255,102,0.10)";
@@ -104,34 +104,47 @@ export function drawGrid(env: RadarDrawEnv, rings: number, tickCount: number) {
     ctx.restore();
 }
 
-export function drawSectorLabels(
+export function drawSectorLettersInSectors(
     env: RadarDrawEnv,
     tickCount: number,
     letters = "ABCDEFGH",
+    radiusFactor = 0.95, // how deep inside the radar
 ) {
     const { ctx, w, h, r } = env;
+
     ctx.save();
     ctx.translate(w / 2, h / 2);
 
-    // draw INSIDE the circle so CSS overflow doesn't hide it
-    const inset = 14;
-    const rr = r - inset;
+    const rr = r * radiusFactor;
+    const sectorSize = (Math.PI * 2) / tickCount;
 
-    ctx.fillStyle = "rgba(180,255,210,0.75)";
-    ctx.font = "16px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+    ctx.font = "14px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    // subtle glow to survive reflection + fade
-    ctx.shadowColor = "rgba(0,255,102,0.45)";
-    ctx.shadowBlur = 6;
-
     for (let i = 0; i < tickCount; i++) {
-        const a = (i / tickCount) * Math.PI * 2 - Math.PI / 2; // A at top
-        const x = Math.cos(a) * rr;
-        const y = Math.sin(a) * rr;
+        // center of the sector, aligned with your grid spokes (first letter at top)
+        const mid = i * sectorSize + sectorSize / 2 - Math.PI / 2;
+
+        const x = Math.cos(mid) * rr;
+        const y = Math.sin(mid) * rr;
+
         const ch = letters[i] ?? "?";
+
+        //// subtle backplate (helps readability)
+        //ctx.fillStyle = "rgba(0,0,0,0.35)";
+        //ctx.beginPath();
+        //ctx.arc(x, y, 10, 0, Math.PI * 2);
+        //ctx.fill();
+
+        // text with soft glow
+        ctx.shadowColor = "rgba(0,255,102,0.45)";
+        ctx.shadowBlur = 6;
+        ctx.fillStyle = "rgba(180,255,210,0.75)";
         ctx.fillText(ch, x, y);
+
+        // reset glow per-iteration (optional)
+        ctx.shadowBlur = 0;
     }
 
     ctx.restore();

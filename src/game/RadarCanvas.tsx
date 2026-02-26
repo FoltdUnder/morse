@@ -11,7 +11,7 @@ import {
     drawSweep,
     setupCanvas,
     drawNoiseOverlay,
-    drawShipBlipAfterglow, drawSectorLabels,
+    drawShipBlipAfterglow, drawSectorLettersInSectors,
 } from "./helpers";
 import type {RadarDrawEnv, RadarProps} from "./models";
 
@@ -66,7 +66,7 @@ export function RadarCanvas({shipRef, sweepAngleRef}: RadarProps) {
             if (shipRef?.current) {
                 drawShipBlipAfterglow(env, shipRef.current, angle, cfg.sweepSpreadRad, now, blipRef.current);
             }
-            drawSectorLabels(env, cfg.tickCount, cfg.sectorLetters)
+            drawSectorLettersInSectors(env, cfg.tickCount, cfg.sectorLetters)
 
             drawNoiseOverlay(env);
 
