@@ -29,6 +29,9 @@
             0 10px 18px rgba(0,0,0,0.55),
             inset 0 2px 10px rgba(255,255,255,0.05);
     transition: transform 70ms ease-out, box-shadow 70ms ease-out;
+
+    touch-action: none;   /* prevents gesture -> pointercancel on touch/trackpad */
+    user-select: none;
   }
 
   .pressed {

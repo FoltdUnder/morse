@@ -35,14 +35,14 @@ export type RadarProps = {
 export type ControlPanelProps = {
     isKeyDown: boolean;
     lives: number;
-    onPointerDown: () => void;
-    onPointerUp: () => void;
+    onPointerDown:  (now: number) => void;
+    onPointerUp: (now: number) => void;
 };
 
 export type TelegraphKeyProps = {
     isKeyDown: boolean;
-    onPointerDown: () => void;
-    onPointerUp: () => void;
+    onPointerDown: (now: number) => void;
+    onPointerUp: (now: number) => void;
 };
 
 export type BlipState = {

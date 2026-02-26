@@ -8,11 +8,11 @@ export function TelegraphKey({ isKeyDown, onPointerDown, onPointerUp }: Telegrap
             <div className={`key-button ${isKeyDown ? "pressed" : ""}`}
                  onPointerDown={(e) => {
                      e.currentTarget.setPointerCapture(e.pointerId);
-                     onPointerDown();
+                     onPointerDown(performance.now());
                  }}
-                 onPointerUp={() => onPointerUp()}
-                 onPointerLeave={() => onPointerUp()}
-                 onPointerCancel={() => onPointerUp()}
+                 onPointerUp={() => {onPointerUp(performance.now()); console.log('onPointerUp')}}
+                 onPointerCancel={() => {onPointerUp(performance.now()); console.log('onPointerCancel')}}
+                 onLostPointerCapture={() => {onPointerUp(performance.now()); console.log('onLostPointerCapture')}}
             />
         </div>
     );
