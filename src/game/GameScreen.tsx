@@ -16,9 +16,14 @@ import {
     spawnShipCell
 } from "./helpers";
 
+type GameState = "start" | "playing" | "gameover";
 
 
 export function GameScreen() {
+
+    const [gameState, setGameState] = useState<GameState>("start");
+    const isPlaying = gameState === "playing";
+
     const [lives, setLives] = useState(START_LIVES);
     const [progress, setProgress] = useState(0);
 
@@ -65,20 +70,22 @@ export function GameScreen() {
         enteredRef.current = "";
     };
 
-    function resetLock() {
+    const resetLock = () => {
         lockedRef.current = null;
         targetRef.current = null;
         enteredRef.current = "";
     }
 
-    function commitChar(chRaw: string) {
+    const commitChar = (chRaw: string) => {
         const target = targetRef.current;
+        console.log('commitChar', chRaw, target)
         if (!target) {
             return;
         }
 
         const ch = chRaw.toUpperCase();
         const next = (enteredRef.current + ch).slice(0, target.length);
+        console.log('next', next)
 
         // fast feedback
         if (!target.startsWith(next)) {
@@ -105,14 +112,14 @@ export function GameScreen() {
     }
 
     const startPress = (now: number) => {
-        if (pressStartRef.current != null) return;
+        if (pressStartRef.current != null || !isPlaying) return;
         clearCommitTimer();
         pressStartRef.current = now;
         setIsKeyDown(true);
     };
 
     const endPress = (now: number) => {
-        if (pressStartRef.current == null) return;
+        if (pressStartRef.current == null || !isPlaying) return;
 
         const duration = clamp(now - pressStartRef.current, 0, MAX_PRESS_MS);
         pressStartRef.current = null;
@@ -160,7 +167,15 @@ export function GameScreen() {
             ship.ring -= 1; // move closer to center
         } else {
             // already at center ring -> lose life and reset
-            setLives(l => Math.max(0, l - 1));
+            setLives(prev => {
+                const next = Math.max(0, prev - 1);
+
+                if (gameState === "playing" && next <= 0) {
+                    endGame();
+                }
+
+                return next;
+            });
             shipRef.current = spawnShipCell(cfg.rings, cfg.tickCount);
         }
 
@@ -173,21 +188,68 @@ export function GameScreen() {
         triggerRed();
     }
 
+    const resetGame = () => {
+        setLives(START_LIVES);
+        setProgress(0);
+
+        shipRef.current = spawnShipCell(cfg.rings, cfg.tickCount);
+        sweepAngleRef.current = 0;
+
+        setIsKeyDown(false);
+        pressStartRef.current = null;
+
+        morseBufferRef.current = "";
+        setMorseBuffer("");
+        committedRef.current = [];
+        setCommittedUi([]);
+        clearCommitTimer();
+
+        resetLock();
+
+        greenPulseRef.current = 0;
+        redFlickerRef.current = 0;
+    };
+
+    const startGame = () => {
+        resetGame();
+        setGameState("playing");
+    };
+
+    const endGame = () => {
+        setGameState("gameover");
+        // make sure lamp turns off
+        pressStartRef.current = null;
+        setIsKeyDown(false);
+    };
+
     useEffect(() => {
         const onKeyDown = (e: KeyboardEvent) => {
             if (e.code !== "Space") return;
             e.preventDefault();
             if (e.repeat) return;
+
+            if (gameState !== "playing") {
+                startGame();
+                return;
+            }
+
             startPress(performance.now());
         };
 
         const onKeyUp = (e: KeyboardEvent) => {
             if (e.code !== "Space") return;
             e.preventDefault();
+
+            if (gameState !== "playing") return;
+
             endPress(performance.now());
         };
 
-        const blur = () => endPress(performance.now());
+        const blur = () => {
+            if (gameState === "playing") {
+                endPress(performance.now());
+            }
+        };
 
         window.addEventListener("keydown", onKeyDown, { passive: false });
         window.addEventListener("keyup", onKeyUp, { passive: false });
@@ -198,7 +260,7 @@ export function GameScreen() {
             window.removeEventListener("keyup", onKeyUp);
             window.removeEventListener("blur", blur);
         };
-    }, []);
+    }, [gameState]);
 
     // avoid late commit on unmount
     useEffect(() => () => clearCommitTimer(), []);
@@ -206,32 +268,71 @@ export function GameScreen() {
     return (
         <div className="screen">
             <div className="vignette" />
-            <div className="radar-area">
-                <div className="radar-wrap">
-                    <RadarFrame
-                        shipRef={shipRef}
-                        sweepAngleRef={sweepAngleRef}
-                        lockedRef={lockedRef}
-                        targetRef={targetRef}
-                        greenPulseRef={greenPulseRef}
-                        redFlickerRef={redFlickerRef}
-                    />
-                </div>
+            {gameState === "playing" && (
+                <div className="game-area">
+                    <div className="radar-area">
+                        <div className="radar-wrap">
+                            <RadarFrame
+                                shipRef={shipRef}
+                                sweepAngleRef={sweepAngleRef}
+                                lockedRef={lockedRef}
+                                targetRef={targetRef}
+                                greenPulseRef={greenPulseRef}
+                                redFlickerRef={redFlickerRef}
+                            />
+                        </div>
 
-                <div className="right-void">
-                    morseBuffer {morseBuffer}
-                    <br />
-                    commited {committedUi.join(", ")}
-                    <br />
-                    lives {lives}
-                    <br />
-                    progress {progress}
-                </div>
-            </div>
+                        <div className="right-void">
+                            morseBuffer {morseBuffer}
+                            <br />
+                            commited {committedUi.join(", ")}
+                            <br />
+                            lives {lives}
+                            <br />
+                            progress {progress}
+                        </div>
+                    </div>
 
-            <div className="panel-area">
-                <ControlPanel isKeyDown={isKeyDown} lives={lives} onPointerDown={startPress} onPointerUp={endPress} />
-            </div>
+                    <div className="panel-area">
+                        <ControlPanel
+                            isKeyDown={isKeyDown}
+                            lives={lives}
+                            progress={progress}
+                            score={progress} // temporary until you add real score in step 2
+                            target={targetRef}
+                            gameState={gameState}
+                            onPointerDown={(now) => {
+                                if (gameState !== "playing") startGame();
+                                else startPress(now);
+                            }}
+                            onPointerUp={(now) => {
+                                if (gameState === "playing") endPress(now);
+                            }}
+                        />
+                    </div>
+                </div>
+            )}
+
+
+            {gameState !== "playing" && (
+                <div className="overlay" onMouseDown={startGame}>
+                    <div className="overlay-card">
+                        {gameState === "start" ? (
+                            <>
+                                <div className="title">MORSE RADAR</div>
+                                <div className="hint">Press Space or Click to Start</div>
+                                <div className="subhint">Hold = dash · Tap = dot</div>
+                            </>
+                        ) : (
+                            <>
+                                <div className="title">Signal Lost</div>
+                                <div className="hint">Progress: {progress}</div>
+                                <div className="subhint">Press Space or Click to Retry</div>
+                            </>
+                        )}
+                    </div>
+                </div>
+            )}
         </div>
     );
 }

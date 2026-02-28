@@ -6,8 +6,12 @@
   padding: @screenPad;
   display: flex;
   flex-direction: column;
+}
+
+.game-area {
+  display: flex;
+  flex-direction: column;
   gap: @gap;
-  position: relative;
 }
 
 .vignette {
@@ -44,4 +48,40 @@
   align-items: stretch;
   justify-content: center;
   z-index: 1;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 8, 5, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 5;
+}
+
+.overlay-card {
+  padding: 18px 22px;
+  border: 1px solid rgba(120, 255, 170, 0.35);
+  border-radius: 14px;
+  box-shadow: 0 0 28px rgba(120, 255, 170, 0.12);
+  color: rgba(180, 255, 210, 0.95);
+  text-align: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+.title {
+  letter-spacing: 0.22em;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.hint {
+  opacity: 0.9;
+}
+
+.subhint {
+  opacity: 0.65;
+  margin-top: 6px;
+  font-size: 12px;
 }

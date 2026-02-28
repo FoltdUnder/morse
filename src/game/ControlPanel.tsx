@@ -3,29 +3,32 @@ import { Readout } from "../ui/Readout";
 import { Lamp } from "../ui/Lamp";
 import { TelegraphKey } from "../ui/TelegraphKey";
 import type {ControlPanelProps} from "./models";
-import {useState} from "react";
 
-export function ControlPanel({isKeyDown,onPointerDown, onPointerUp, lives}: ControlPanelProps) {
-    const [livesString] = useState(() => '●'.repeat(lives));
+export function ControlPanel({isKeyDown,onPointerDown, onPointerUp, lives, target, progress, gameState, score}: ControlPanelProps) {
+    const livesString = "●".repeat(lives);
+    const targetValue = target.current ? target.current : "SCAN";
+    const progressValue = String(progress).padStart(2, "0");
+    const scoreValue = String(score).padStart(4, "0");
 
     return (
         <div className="panel">
             <div className="panel-left">
-                <Lamp state={isKeyDown ? "tx" : "idle"} />
-                <TelegraphKey isKeyDown={isKeyDown}
-                              onPointerDown={onPointerDown}
-                              onPointerUp={onPointerUp}
+                <Lamp state={isKeyDown ? "tx" : gameState === "playing" ? "idle" : "error"} />
+                <TelegraphKey
+                    isKeyDown={isKeyDown}
+                    onPointerDown={onPointerDown}
+                    onPointerUp={onPointerUp}
                 />
             </div>
 
             <div className="panel-center">
-                <Readout label="TARGET" value="B3" />
-                <Readout label="PROGRESS" value="B ▢" dimValue />
+                <Readout label="TARGET" value={targetValue} dimValue={!target || gameState !== "playing"} />
+                <Readout label="PROGRESS" value={progressValue} dimValue={gameState !== "playing"} />
             </div>
 
             <div className="panel-right">
-                <Readout label="SCORE" value="0000" />
-                <Readout label="LIVES" value={livesString} />
+                <Readout label="SCORE" value={scoreValue} />
+                <Readout label="LIVES" value={livesString || "—"} dimValue={lives <= 0} />
             </div>
         </div>
     );
