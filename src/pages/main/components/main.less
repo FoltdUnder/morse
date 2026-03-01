@@ -1,0 +1,183 @@
+@import "../../../styles/tokens.less";
+
+.main-page {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: @panelPad;
+  color: @mainAccent;
+}
+
+.main-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  opacity: 0.75;
+  font-size: 14px;
+}
+
+.primary-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ===== BUTTONS ===== */
+
+button {
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.primary {
+  padding: 10px 14px;
+  border-radius: @radiusReadout;
+  border: 1px solid @mainBorderStrong;
+  background: rgba(20, 70, 40, 0.6);
+  color: @mainAccent;
+}
+
+.primary:hover {
+  background: rgba(20, 70, 40, 0.8);
+}
+
+.ghost {
+  padding: 10px 14px;
+  border-radius: @radiusReadout;
+  border: 1px solid @mainBorder;
+  background: transparent;
+  color: @mainAccent;
+  opacity: 0.9;
+}
+
+.ghost:hover {
+  opacity: 1;
+}
+
+.tool-card {
+  border-radius: @radiusPanel;
+  border: 1px solid @mainBorder;
+  background: rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.tool-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px;
+  border-bottom: 1px solid @mainBorderLight;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: @radiusReadout;
+  border: 1px solid @mainBorderLight;
+  background: @mainBgMuted;
+  color: @mainAccent;
+  opacity: 0.8;
+}
+
+.tab.active {
+  opacity: 1;
+  border-color: @mainBorderStrong;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px;
+}
+
+@media (max-width: 860px) {
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 12px;
+  border: 1px solid @mainBorderLight;
+  background: rgba(0, 0, 0, 0.18);
+  padding: 12px;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: @gap;
+  opacity: 0.9;
+  height: 40px;
+}
+
+.panel-actions .small {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid @mainBorder;
+  background: @mainBgMuted;
+  color: @mainAccent;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  border-radius: @radiusReadout;
+  padding: 10px;
+  border: 1px solid @mainBorder;
+  background: @mainBgDeep;
+  color: @mainAccent;
+  font-family: @mono;
+  outline: none;
+}
+
+.output-box {
+  border-radius: @radiusReadout;
+  padding: 10px;
+  border: 1px solid @mainBorder;
+  background: @mainBgDeep;
+  min-height: 132px;
+  width: 100%;
+}
+
+.output-box pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-family: @mono;
+}
+
+.muted {
+  opacity: 0.6;
+}
+
+.hint {
+  margin-top: 8px;
+  opacity: 0.7;
+  font-size: 13px;
+}
+
+.warn {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #ffe6a6;
+}
