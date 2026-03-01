@@ -2,16 +2,13 @@
 
 .screen {
   height: 100%;
-  background: @bg;
   padding: @screenPad;
-  display: flex;
-  flex-direction: column;
 }
 
 .game-area {
   display: flex;
   flex-direction: column;
-  gap: @gap;
+  gap: calc(@gap * 2);
 }
 
 .vignette {
@@ -26,18 +23,10 @@
 }
 
 .radar-area {
-  flex: 0 0 70%;
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: @gap;
-  min-height: 0;
   z-index: 1;
-}
-
-.radar-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
 }
 
 .right-void { border-radius: @radiusPanel; }
