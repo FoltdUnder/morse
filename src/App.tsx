@@ -1,6 +1,10 @@
-import {GameScreen} from "./game/GameScreen.tsx";
+import { BrowserRouter } from "react-router-dom";
+import { AppRoutes } from "./AppRoutes.tsx";
 
 export default function App() {
-    return <GameScreen />;
+    return (
+        <BrowserRouter>
+            <AppRoutes />
+        </BrowserRouter>
+    );
 }
-
