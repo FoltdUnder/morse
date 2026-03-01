@@ -21,9 +21,9 @@
   height: 100%;
   border-radius: 999px;
   background: radial-gradient(circle at 40% 35%,
-  rgba(255,255,255,0.05) 0%,
-  rgba(255,255,255,0.015) 35%,
-  rgba(0,0,0,0.45) 100%);
+  rgba(@white, 0.05) 0%,
+  rgba(@white, 0.015) 35%,
+  rgba(@black, 0.45) 100%);
   box-shadow: @rimShadow;
   padding: 12px;
 }
@@ -34,7 +34,7 @@
   background: radial-gradient(circle at 50% 50%,
   rgba(0,40,20,0.75) 0%,
   rgba(0,12,8,0.95) 55%,
-  rgba(0,0,0,1) 100%);
+  rgba(@black, 1) 100%);
   position: relative;
   overflow: hidden;
 }
@@ -45,9 +45,9 @@
   border-radius: 999px;
   pointer-events: none;
   background: radial-gradient(60% 45% at 25% 20%,
-  rgba(255,255,255,0.10) 0%,
-  rgba(255,255,255,0.03) 30%,
-  rgba(255,255,255,0) 65%);
+  rgba(@white, 0.10) 0%,
+  rgba(@white, 0.03) 30%,
+  rgba(@white, 0) 65%);
   opacity: 0.55;
   mix-blend-mode: screen;
 }

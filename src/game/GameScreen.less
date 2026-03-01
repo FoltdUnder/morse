@@ -19,9 +19,9 @@
   inset: 0;
   pointer-events: none;
   background: radial-gradient(80% 70% at 40% 35%,
-  rgba(0,0,0,0) 0%,
-  rgba(0,0,0,0.28) 65%,
-  rgba(0,0,0,0.55) 100%);
+  rgba(@black, 0) 0%,
+  rgba(@black, 0.28) 65%,
+  rgba(@black, 0.55) 100%);
   opacity: 0.75;
 }
 
@@ -62,9 +62,9 @@
 
 .overlay-card {
   padding: 18px 22px;
-  border: 1px solid rgba(120, 255, 170, 0.35);
+  border: 1px solid @mainBorderStrong;
   border-radius: 14px;
-  box-shadow: 0 0 28px rgba(120, 255, 170, 0.12);
+  box-shadow: 0 0 28px @mainBorderLight;
   color: rgba(180, 255, 210, 0.95);
   text-align: center;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
