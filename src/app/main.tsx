@@ -2,7 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
 import './styles/tokens.less'
-import "./styles/global.less";
+import './styles/global.less';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
