@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { encodeToMorse, decodeFromMorse } from "../../../morse/morse";
-import "./main.less";
+import { encodeToMorse, decodeFromMorse } from "../../morse/morse.ts";
+import "./MainPage.less";
 
 type Mode = "encoder" | "decoder";
 

@@ -1,19 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import "./GamePage.less";
-import {ControlPanel, RadarFrame} from "../ui";
-import type { LockedContact, Ship } from "../models";
 import {
-    DOT_THRESHOLD_MS,
-    LETTER_THRESHOLD_MS,
-    MAX_PRESS_MS,
-    START_LIVES,
-} from "../models";
-import {
-    clamp,
-    decodeMorse,
-    defaultRadarConfig,
-    spawnShipCell
-} from "../helpers";
+    clamp, decodeMorse,
+    defaultRadarConfig, DOT_THRESHOLD_MS, LETTER_THRESHOLD_MS,
+    type LockedContact, MAX_PRESS_MS,
+    type Ship,
+    spawnShipCell,
+    START_LIVES
+} from "../../features/game";
+import {ControlPanel, RadarFrame} from "../../features/game/ui";
+
 
 type GameState = "start" | "playing" | "gameover";
 
