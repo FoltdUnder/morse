@@ -1,5 +1,6 @@
 import { useCallback } from "react";
 import { useMorseDecode } from "../model/useMorseDecode";
+import "@/shared/ui/MorseFieldLayout/MorseFieldLayout.less";
 
 export function MorseDecodeField() {
     const { morse, setMorse, text, unknown } = useMorseDecode();
