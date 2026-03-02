@@ -1,0 +1,44 @@
+@import "../../../app/styles/tokens.less";
+
+.main-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.title-block h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.5px;
+}
+
+.subtitle {
+  margin: 6px 0 0;
+  opacity: 0.75;
+  font-size: 14px;
+}
+
+.primary-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.primary {
+  padding: 10px 14px;
+  border-radius: @radiusReadout;
+  border: 1px solid @mainBorderStrong;
+  background: rgba(20, 70, 40, 0.6);
+  color: @mainAccent;
+}
+
+.primary:hover {
+  background: rgba(20, 70, 40, 0.8);
+}
