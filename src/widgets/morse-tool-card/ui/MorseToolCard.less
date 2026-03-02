@@ -1,0 +1,145 @@
+@import "../../../app/styles/tokens.less";
+
+.tool-card {
+  margin-top: 32px;
+  padding: 24px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #0f1a17 0%, #0b1412 100%);
+  border: 1px solid rgba(0, 255, 150, 0.08);
+  box-shadow: 0 0 40px rgba(0, 255, 150, 0.04);
+}
+
+/* Tabs */
+.tool-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid @mainBorderLight;
+}
+
+.tab {
+  flex: 1;
+  padding: 8px 14px;
+  font-size: 14px;
+  border-radius: @radiusReadout;
+  border: 1px solid @mainBorderLight;
+  background: transparent;
+  color: @mainAccent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab:hover {
+  border-color: @mainBorderStrong;
+}
+
+.tab.active {
+  background: rgba(0, 255, 150, 0.08);
+  border-color: @mainBorderStrong;
+  color: #d8ffe8;
+}
+
+/* Grid Layout */
+.tool-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .tool-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Panel */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid @mainBorderLight;
+  background: rgba(@black, 0.18);
+}
+
+.panel-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: @mainAccent;
+}
+
+.panel-actions .small {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid @mainBorder;
+  background: @mainBgMuted;
+  color: @mainAccent;
+}
+
+/* Input / Output */
+textarea {
+  resize: vertical;
+  min-height: 120px;
+  padding: 10px 12px;
+  border-radius: @radiusReadout;
+  background: @mainBgDeep;
+  border: 1px solid @mainBorder;
+  color: @mainAccent;
+  font-family: @mono;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: rgba(0, 255, 150, 0.4);
+}
+
+.output-box {
+  min-height: 120px;
+  padding: 10px 12px;
+  border-radius: @radiusReadout;
+  background: @mainBgDeep;
+  border: 1px solid @mainBorder;
+  font-family: @mono;
+}
+
+.output-box pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-family: @mono;
+}
+
+.muted {
+  opacity: 0.5;
+}
+
+.warn {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #ffb366;
+}
+
+.hint {
+  margin-top: 8px;
+  opacity: 0.7;
+  font-size: 13px;
+}
+
+/* Small Button */
+.small {
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 6px;
+  background: rgba(0, 255, 150, 0.08);
+  border: 1px solid rgba(0, 255, 150, 0.2);
+  cursor: pointer;
+}
+
+.small:hover {
+  background: rgba(0, 255, 150, 0.15);
+}
