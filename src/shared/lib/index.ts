@@ -1,0 +1,1 @@
+export {encodeToMorse, decodeFromMorse} from './morse.ts';

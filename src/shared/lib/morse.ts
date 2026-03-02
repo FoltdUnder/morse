@@ -1,8 +1,8 @@
-export const WORD_SEP = " / ";
-export const LETTER_SEP = " ";
-export const UNKNOWN_CHAR = "";
+const WORD_SEP = " / ";
+const LETTER_SEP = " ";
+const UNKNOWN_CHAR = "";
 
-export const CHAR_TO_MORSE: Record<string, string> = {
+const CHAR_TO_MORSE: Record<string, string> = {
     A: ".-",    B: "-...",  C: "-.-.",  D: "-..",   E: ".",
     F: "..-.",  G: "--.",   H: "....",  I: "..",    J: ".---",
     K: "-.-",   L: ".-..",  M: "--",    N: "-.",    O: "---",
@@ -18,7 +18,7 @@ export const CHAR_TO_MORSE: Record<string, string> = {
     "$": "...-..-", "@": ".--.-.",
 };
 
-export const MORSE_TO_CHAR: Record<string, string> = Object.fromEntries(
+const MORSE_TO_CHAR: Record<string, string> = Object.fromEntries(
     Object.entries(CHAR_TO_MORSE).map(([k, v]) => [v, k])
 );
 
