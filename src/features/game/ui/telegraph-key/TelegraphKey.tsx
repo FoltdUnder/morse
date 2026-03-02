@@ -1,5 +1,5 @@
 import "./TelegraphKey.less";
-import type {TelegraphKeyProps} from "../../models";
+import type {TelegraphKeyProps} from "./types.ts";
 
 export function TelegraphKey({ isKeyDown, onPointerDown, onPointerUp }: TelegraphKeyProps) {
     return (

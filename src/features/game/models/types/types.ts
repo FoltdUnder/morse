@@ -1,10 +1,3 @@
-import * as React from "react";
-
-export type Ship = {
-    sectorIndex: number; // 0..tickCount-1
-    ring: number;        // 1..rings
-};
-
 export type RadarConfig = {
     rotationSeconds: number;
     fadeAlpha: number;
@@ -14,43 +7,11 @@ export type RadarConfig = {
     sectorLetters: string;
 };
 
-export type RadarProps = {
-    shipRef: React.RefObject<Ship> | null;
-    sweepAngleRef: React.RefObject<number>;
-    lockedRef: React.RefObject<LockedContact | null>;
-    targetRef: React.RefObject<string | null>;
-    greenPulseRef: React.RefObject<number>;
-    redFlickerRef: React.RefObject<number>;
-};
 
-export type ControlPanelProps = {
-    isKeyDown: boolean;
-    lives: number;
-    progress: number;
-    score: number;
-    target: React.RefObject<string | null>;
-    gameState: "start" | "playing" | "gameover";
-    onPointerDown:  (now: number) => void;
-    onPointerUp: (now: number) => void;
-};
-
-export type TelegraphKeyProps = {
-    isKeyDown: boolean;
-    onPointerDown: (now: number) => void;
-    onPointerUp: (now: number) => void;
-};
 
 export type RadarDrawEnv = {
     ctx: CanvasRenderingContext2D;
     w: number;
     h: number;
     r: number;
-};
-
-export type LockedContact = {
-    sectorIndex: number;
-    ring: number;
-    angle: number;   // snapshot for drawing
-    radius: number;  // snapshot for drawing
-    coord: string;   // "B3"
 };

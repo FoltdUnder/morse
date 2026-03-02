@@ -1,5 +1,5 @@
 import "./ControlPanel.less";
-import type {ControlPanelProps} from "../../models";
+import type {ControlPanelProps} from "./types.ts";
 import {Lamp} from "../lamp/Lamp.tsx";
 import {TelegraphKey} from "../telegraph-key/TelegraphKey.tsx";
 import {Readout} from "../readout/Readout.tsx";
