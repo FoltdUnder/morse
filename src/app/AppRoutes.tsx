@@ -1,6 +1,6 @@
 import { Routes, Route } from "react-router-dom";
-import { MainPage } from "./pages/main";
-import { GamePage } from "./pages/game";
+import { MainPage } from "../pages/main";
+import { GamePage } from "../pages/game";
 
 export function AppRoutes() {
     return (
