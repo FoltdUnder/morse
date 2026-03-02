@@ -1,5 +1,4 @@
-import {type RadarConfig, type RadarDrawEnv, ROTATION_SPEED} from "../models";
-import { clamp } from "./clamp.ts";
+import {clamp, type RadarConfig, type RadarDrawEnv, ROTATION_SPEED} from "../../../features/game";
 
 export const defaultRadarConfig: RadarConfig = {
     rotationSeconds: ROTATION_SPEED,

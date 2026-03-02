@@ -1,25 +1,19 @@
 import { useEffect, useRef } from "react";
 import "./RadarCanvas.less";
+import type {RadarProps} from "./types.ts";
 import {
     beginRadarClip,
     cellToCoord,
     cellToPolar,
     createIntensityModulator,
-    defaultRadarConfig,
-    drawBackgroundGlow,
-    drawGrid,
-    drawGreenPulseOverlay,
-    drawLockedContact,
-    drawNoiseOverlay,
-    drawPhosphorFade,
-    drawRedFlickerOverlay,
-    drawRingNumbers,
-    drawSweep,
-    endRadarClip,
+    defaultRadarConfig, drawBackgroundGlow,
+    drawGreenPulseOverlay, drawGrid, drawLockedContact, drawNoiseOverlay, drawPhosphorFade,
+    drawRedFlickerOverlay, drawRingNumbers, drawSweep, endRadarClip,
     isSweepHit,
-    setupCanvas,
+    setupCanvas
 } from "../../lib";
-import type { RadarDrawEnv, RadarProps } from "../../models";
+import type {RadarDrawEnv} from "../../../../features/game";
+
 
 export function RadarCanvas({shipRef, sweepAngleRef, lockedRef, targetRef, greenPulseRef, redFlickerRef}: RadarProps) {
     const ref = useRef<HTMLCanvasElement | null>(null);
