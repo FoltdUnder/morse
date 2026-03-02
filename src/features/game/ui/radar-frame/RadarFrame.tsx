@@ -1,7 +1,7 @@
 import "./RadarFrame.less";
-import type {RadarProps} from "./models";
-import {RadarCanvas} from "./RadarCanvas.tsx";
-import {defaultRadarConfig} from "./helpers";
+import type {RadarProps} from "../../models";
+import {RadarCanvas} from "../radar-canvas/RadarCanvas.tsx";
+import {defaultRadarConfig} from "../../lib";
 
 export function RadarFrame(props: RadarProps) {
     const letters = defaultRadarConfig.sectorLetters;

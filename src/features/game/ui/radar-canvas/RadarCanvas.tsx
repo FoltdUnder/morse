@@ -18,8 +18,8 @@ import {
     endRadarClip,
     isSweepHit,
     setupCanvas,
-} from "./helpers";
-import type { RadarDrawEnv, RadarProps } from "./models";
+} from "../../lib";
+import type { RadarDrawEnv, RadarProps } from "../../models";
 
 export function RadarCanvas({shipRef, sweepAngleRef, lockedRef, targetRef, greenPulseRef, redFlickerRef}: RadarProps) {
     const ref = useRef<HTMLCanvasElement | null>(null);

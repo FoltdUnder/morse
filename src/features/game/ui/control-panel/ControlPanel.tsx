@@ -1,8 +1,8 @@
 import "./ControlPanel.less";
-import { Readout } from "../ui/Readout";
-import { Lamp } from "../ui/Lamp";
-import { TelegraphKey } from "../ui/TelegraphKey";
-import type {ControlPanelProps} from "./models";
+import type {ControlPanelProps} from "../../models";
+import {Lamp} from "../lamp/Lamp.tsx";
+import {TelegraphKey} from "../telegraph-key/TelegraphKey.tsx";
+import {Readout} from "../readout/Readout.tsx";
 
 export function ControlPanel({isKeyDown,onPointerDown, onPointerUp, lives, target, progress, gameState, score}: ControlPanelProps) {
     const livesString = "●".repeat(lives);

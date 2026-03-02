@@ -1,25 +1,24 @@
-import "./GameScreen.less";
-import { RadarFrame } from "./RadarFrame";
-import { ControlPanel } from "./ControlPanel";
-import type { LockedContact, Ship } from "./models";
 import { useEffect, useRef, useState } from "react";
+import "./GamePage.less";
+import {ControlPanel, RadarFrame} from "../ui";
+import type { LockedContact, Ship } from "../models";
 import {
     DOT_THRESHOLD_MS,
     LETTER_THRESHOLD_MS,
     MAX_PRESS_MS,
     START_LIVES,
-} from "./constants";
+} from "../models";
 import {
     clamp,
     decodeMorse,
     defaultRadarConfig,
     spawnShipCell
-} from "./helpers";
+} from "../helpers";
 
 type GameState = "start" | "playing" | "gameover";
 
 
-export function GameScreen() {
+export function GamePage() {
 
     const [gameState, setGameState] = useState<GameState>("start");
     const isPlaying = gameState === "playing";
