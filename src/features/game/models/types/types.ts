@@ -5,12 +5,6 @@ export type Ship = {
     ring: number;        // 1..rings
 };
 
-export type GameState = {
-    ships: Ship[];
-    lives: number;
-    lastTs: number | null;
-};
-
 export type RadarConfig = {
     rotationSeconds: number;
     fadeAlpha: number;
@@ -19,12 +13,6 @@ export type RadarConfig = {
     sweepSpreadRad: number;
     sectorLetters: string;
 };
-
-export type GameAction =
-    | { type: 'INIT' }
-    | { type: 'TICK'; now: number }
-    | { type: 'SPAWN_SHIP' }
-    | { type: 'SHIP_HIT_CENTER'; shipId: string };
 
 export type RadarProps = {
     shipRef: React.RefObject<Ship> | null;
