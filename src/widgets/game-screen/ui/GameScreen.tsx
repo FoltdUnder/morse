@@ -10,7 +10,7 @@ import {
 } from "@/features/game";
 import type {LockedContact, Ship} from "@/entities/ship";
 import {defaultRadarConfig} from "../lib";
-import {startAmbience, startTone, stopAmbience, stopTone} from "@/shared/audio";
+import {playWrongInputSound, startAmbience, startTone, stopAmbience, stopTone} from "@/shared/audio";
 
 
 type GameState = "start" | "playing" | "gameover";
@@ -161,6 +161,7 @@ export function GameScreen() {
 
     const applyFailPenalty = () => {
         const ship = shipRef.current;
+        playWrongInputSound();
 
         if (ship.ring > 1) {
             ship.ring -= 1; // move closer to center
