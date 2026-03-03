@@ -1,20 +1,20 @@
 @import "../../../app/styles/tokens.less";
 
 /* Grid Layout */
-.tool-grid {
+.morse-field__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px;
-}
 
-@media (max-width: 768px) {
-  .tool-grid {
+  @media (max-width: 768px) {
     grid-template-columns: 1fr;
   }
 }
 
+
+
 /* Panel */
-.panel {
+.morse-field__panel {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -24,7 +24,7 @@
   background: rgba(@black, 0.18);
 }
 
-.panel-title {
+.morse-field__title {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -33,7 +33,7 @@
   color: @mainAccent;
 }
 
-.panel-actions .small {
+.morse-field__copy-button {
   padding: 6px 10px;
   border-radius: 8px;
   border: 1px solid @mainBorder;
@@ -41,8 +41,7 @@
   color: @mainAccent;
 }
 
-/* Input / Output */
-textarea {
+.morse-field__textarea {
   resize: vertical;
   min-height: 120px;
   padding: 10px 12px;
@@ -51,41 +50,41 @@ textarea {
   border: 1px solid @mainBorder;
   color: @mainAccent;
   font-family: @mono;
+
+  &:focus {
+    outline: none;
+    border-color: rgba(0, 255, 150, 0.4);
+  }
 }
 
-textarea:focus {
-  outline: none;
-  border-color: rgba(0, 255, 150, 0.4);
-}
-
-.output-box {
+.morse-field__output-box {
   min-height: 120px;
   padding: 10px 12px;
   border-radius: @radiusReadout;
   background: @mainBgDeep;
   border: 1px solid @mainBorder;
   font-family: @mono;
+
+  pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    font-family: @mono;
+  }
 }
 
-.output-box pre {
-  margin: 0;
-  white-space: pre-wrap;
-  word-break: break-word;
-  overflow-wrap: anywhere;
-  font-family: @mono;
-}
-
-.muted {
+.morse-field__muted {
   opacity: 0.5;
 }
 
-.warn {
+.morse-field__warn {
   margin-top: 10px;
   font-size: 13px;
   color: #ffb366;
 }
 
-.hint {
+.morse-field__hint {
   margin-top: 8px;
   opacity: 0.7;
   font-size: 13px;

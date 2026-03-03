@@ -8,7 +8,7 @@ export function MainMenu() {
         <header className="main-header">
             <div className="title-block">
                 <h1>Morse Radar</h1>
-                <p className="subtitle">Train with the game or use the free Morse tool.</p>
+                <p className="subtitle">Train with the game or use Morse translation tool.</p>
             </div>
 
             <div className="primary-actions">
