@@ -11,6 +11,7 @@ import {
 import type {LockedContact, Ship} from "@/entities/ship";
 import {defaultRadarConfig} from "../lib";
 import {playWrongInputSound, startAmbience, startTone, stopAmbience, stopTone} from "@/shared/audio";
+import {playCorrectInputSound} from "@/shared/audio/correctInput.ts";
 
 
 type GameState = "start" | "playing" | "gameover";
@@ -95,6 +96,7 @@ export function GameScreen() {
         }
         enteredRef.current = next;
         triggerGreen();
+        playCorrectInputSound();
 
         if (next === target) {
             setProgress((p) => p + 1);
