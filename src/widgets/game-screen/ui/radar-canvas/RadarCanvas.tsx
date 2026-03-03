@@ -12,7 +12,8 @@ import {
     isSweepHit,
     setupCanvas
 } from "../../lib";
-import type {RadarDrawEnv} from "../../../../features/game";
+import type {RadarDrawEnv} from "@/features/game";
+import {playSweepTick} from "@/shared/audio";
 
 
 export function RadarCanvas({shipRef, sweepAngleRef, lockedRef, targetRef, greenPulseRef, redFlickerRef}: RadarProps) {
@@ -52,6 +53,10 @@ export function RadarCanvas({shipRef, sweepAngleRef, lockedRef, targetRef, green
             redFlickerRef.current = Math.max(0, redFlickerRef.current - dt * 8);
 
             angle += sweepSpeed * dt;
+            // normalize sweep angle
+            if (angle > Math.PI * 2) {
+                angle -= Math.PI * 2;
+            }
             sweepAngleRef.current = angle;
 
             // ship lives in a cell; compute its polar position for sweep-hit test
@@ -59,6 +64,10 @@ export function RadarCanvas({shipRef, sweepAngleRef, lockedRef, targetRef, green
             const shipPolar = cellToPolar(ship.sectorIndex, ship.ring, r, cfg.rings, cfg.tickCount);
 
             const hit = isSweepHit(shipPolar.angle, angle, cfg.sweepSpreadRad);
+
+            if (hit && !hitEdgeRef.current) {
+                playSweepTick();
+            }
 
             // lock contact on sweep hit (once), only if nothing locked currently
             if (hit && !hitEdgeRef.current && !lockedRef.current) {

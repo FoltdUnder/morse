@@ -1,5 +1,5 @@
 import "./RadarFrame.less";
-import {RadarCanvas} from "../radar-canvas/RadarCanvas.tsx";
+import {RadarCanvas} from "@/widgets/game-screen";
 import type {RadarProps} from "../radar-canvas/types.ts";
 import {defaultRadarConfig} from "../../lib";
 

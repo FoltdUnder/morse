@@ -1,4 +1,4 @@
-import {AUDIO_BEEP_VOLUME} from "@/features/game";
+import {AUDIO_INPUT_VOLUME} from "@/features/game";
 
 let audioCtx: AudioContext | null = null;
 let oscillator: OscillatorNode | null = null;
@@ -23,7 +23,7 @@ export function startTone() {
 
     const now = audioCtx.currentTime;
     gainNode.gain.setValueAtTime(0, now);
-    gainNode.gain.linearRampToValueAtTime(AUDIO_BEEP_VOLUME, now + AUDIO_FADE_TIME);
+    gainNode.gain.linearRampToValueAtTime(AUDIO_INPUT_VOLUME, now + AUDIO_FADE_TIME);
 
     oscillator.connect(gainNode);
     gainNode.connect(audioCtx.destination);

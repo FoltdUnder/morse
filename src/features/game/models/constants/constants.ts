@@ -10,5 +10,6 @@ export const LETTER_THRESHOLD_MS = DOT_THRESHOLD_MS * 3;
 export const MAX_PRESS_MS = 2000;    // safety clamp (optional)
 
 /* Audio */
-export const AUDIO_BEEP_VOLUME = 0.05;
+export const AUDIO_INPUT_VOLUME = 0.05;
 export const AUDIO_AMBIENCE_VOLUME = 0.015;
+export const AUDIO_SHIP_FOUND_VOLUME = 0.02;
