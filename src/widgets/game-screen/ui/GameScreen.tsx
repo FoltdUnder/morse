@@ -7,10 +7,10 @@ import {
     MAX_PRESS_MS,
     spawnShipCell,
     START_LIVES
-} from "../../../features/game";
-import type {LockedContact, Ship} from "../../../entities/ship";
+} from "@/features/game";
+import type {LockedContact, Ship} from "@/entities/ship";
 import {defaultRadarConfig} from "../lib";
-import {startTone, stopTone} from "@/shared/audio";
+import {startAmbience, startTone, stopAmbience, stopTone} from "@/shared/audio";
 
 
 type GameState = "start" | "playing" | "gameover";
@@ -212,6 +212,7 @@ export function GameScreen() {
     const startGame = () => {
         resetGame();
         setGameState("playing");
+        startAmbience();
     };
 
     const endGame = () => {
@@ -219,6 +220,7 @@ export function GameScreen() {
         // make sure lamp turns off
         pressStartRef.current = null;
         setIsKeyDown(false);
+        stopAmbience();
     };
 
     useEffect(() => {
