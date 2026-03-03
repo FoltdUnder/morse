@@ -10,6 +10,7 @@ import {
 } from "../../../features/game";
 import type {LockedContact, Ship} from "../../../entities/ship";
 import {defaultRadarConfig} from "../lib";
+import {startTone, stopTone} from "@/shared/audio";
 
 
 type GameState = "start" | "playing" | "gameover";
@@ -112,6 +113,7 @@ export function GameScreen() {
         clearCommitTimer();
         pressStartRef.current = now;
         setIsKeyDown(true);
+        startTone();
     };
 
     const endPress = (now: number) => {
@@ -120,6 +122,7 @@ export function GameScreen() {
         const duration = clamp(now - pressStartRef.current, 0, MAX_PRESS_MS);
         pressStartRef.current = null;
         setIsKeyDown(false);
+        stopTone();
 
         const symbol = duration <= DOT_THRESHOLD_MS ? "." : "-";
         morseBufferRef.current += symbol;
