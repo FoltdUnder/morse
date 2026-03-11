@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { START_LIVES } from "@/features/game";
 import { startAmbience, stopAmbience } from "@/shared";
 
@@ -10,6 +10,12 @@ export function useGameState() {
     const [progress, setProgress] = useState(0);
 
     const isPlaying = gameState === "playing";
+
+    useEffect(() => {
+        return () => {
+            stopAmbience();
+        };
+    }, []);
 
     const resetGame = () => {
         setLives(START_LIVES);

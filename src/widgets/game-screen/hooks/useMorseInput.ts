@@ -88,8 +88,12 @@ export function useMorseInput({ isPlaying, onCharacterCommitted }: UseMorseInput
         clearCommitTimer();
     };
 
-    // Cleanup on unmount
-    useEffect(() => () => clearCommitTimer(), []);
+    useEffect(() => {
+        return () => {
+            clearCommitTimer();
+            stopTone();
+        };
+    }, []);
 
     return {
         isKeyDown,
