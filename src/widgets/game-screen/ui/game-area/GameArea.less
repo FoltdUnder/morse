@@ -1,0 +1,24 @@
+@import "../../../../app/styles/tokens.less";
+
+.game-area {
+  display: flex;
+  flex-direction: column;
+  gap: calc(@gap * 2);
+}
+
+.radar-area {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: @gap;
+  z-index: 1;
+}
+
+.right-void { border-radius: @radiusPanel; }
+
+.panel-area {
+  flex: 0 0 30%;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  z-index: 1;
+}
