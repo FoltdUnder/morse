@@ -1,7 +1,7 @@
 import { useRef } from "react";
-import { spawnShipCell } from "@/features/game";
+import {type RadarConfig, spawnShipCell} from "@/features/game";
 import type { LockedContact, Ship } from "@/entities/ship";
-import type { RadarConfig } from "../lib";
+import { validateCharacterInput, applyShipPenalty } from "../lib";
 
 interface UseShipTrackingProps {
     config: RadarConfig;
@@ -37,27 +37,24 @@ export function useShipTracking({
 
     const commitChar = (chRaw: string) => {
         const target = targetRef.current;
-        console.log("commitChar", chRaw, target);
+
         if (!target) {
             return;
         }
 
-        const ch = chRaw.toUpperCase();
-        const next = (enteredRef.current + ch).slice(0, target.length);
-        console.log("next", next);
+        const validation = validateCharacterInput(enteredRef.current, chRaw, target);
 
-        // Fast feedback
-        if (!target.startsWith(next)) {
+        if (!validation.isValid) {
             onClearInput();
             onWrong();
             applyFailPenalty();
             return;
         }
 
-        enteredRef.current = next;
+        enteredRef.current = validation.nextInput;
         onCorrect();
 
-        if (next === target) {
+        if (validation.isComplete) {
             onProgress();
             onClearInput();
             resetLock();
@@ -70,18 +67,17 @@ export function useShipTracking({
         const ship = shipRef.current;
         onWrong();
 
-        if (ship.ring > 1) {
-            ship.ring -= 1; // Move closer to center
-        } else {
-            // Already at center ring -> lose life and reset
+        const penalty = applyShipPenalty(ship);
+
+        if (penalty.shouldLoseLife) {
             onLifeLost();
             spawnNewShip();
+        } else {
+            ship.ring = penalty.newRing;
         }
 
         // Require reacquire on next sweep
-        lockedRef.current = null;
-        targetRef.current = null;
-        enteredRef.current = "";
+        resetLock();
         onClearInput();
     };
 

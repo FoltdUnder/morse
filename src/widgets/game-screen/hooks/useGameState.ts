@@ -11,6 +11,7 @@ export function useGameState() {
 
     const isPlaying = gameState === "playing";
 
+    // Stop ambience when component unmounts
     useEffect(() => {
         return () => {
             stopAmbience();
