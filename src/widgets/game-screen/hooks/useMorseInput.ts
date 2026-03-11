@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { clamp, decodeMorse, DOT_THRESHOLD_MS, LETTER_THRESHOLD_MS, MAX_PRESS_MS } from "@/features/game";
-import { startTone, stopTone } from "@/shared";
+import { clamp, DOT_THRESHOLD_MS, LETTER_THRESHOLD_MS, MAX_PRESS_MS } from "@/features/game";
+import { decodeFromMorse, startTone, stopTone } from "@/shared";
 
 interface UseMorseInputProps {
     isPlaying: boolean;
@@ -45,8 +45,9 @@ export function useMorseInput({ isPlaying, onCharacterCommitted }: UseMorseInput
             morseBufferRef.current = "";
             setMorseBuffer("");
 
-            const ch = decodeMorse(seq);
-            if (!ch) {
+            const decoded = decodeFromMorse(seq);
+            const ch = decoded.text;
+            if (!ch || decoded.unknown.length > 0) {
                 onCharacterCommitted("", false);
                 return;
             }
