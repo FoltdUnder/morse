@@ -1,4 +1,4 @@
-import type {Ship} from '../models';
+import type {Ship} from '@/entities/ship';
 
 export function spawnShipCell(rings: number, tickCount: number): Ship {
     return {

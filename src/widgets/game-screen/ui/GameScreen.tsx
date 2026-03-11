@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import "./GameScreen.less";
-import {ControlPanel, RadarFrame} from "./index.ts";
+import {ControlPanel} from "./control-panel/ControlPanel";
+import {RadarFrame} from "./radar-frame/RadarFrame";
 import {
     clamp, decodeMorse,
     DOT_THRESHOLD_MS, LETTER_THRESHOLD_MS,
@@ -10,8 +11,7 @@ import {
 } from "@/features/game";
 import type {LockedContact, Ship} from "@/entities/ship";
 import {defaultRadarConfig} from "../lib";
-import {playWrongInputSound, startAmbience, startTone, stopAmbience, stopTone} from "@/shared/audio";
-import {playCorrectInputSound} from "@/shared/audio/correctInput.ts";
+import {playWrongInputSound, startAmbience, startTone, stopAmbience, stopTone, playCorrectInputSound} from "@/shared";
 
 
 type GameState = "start" | "playing" | "gameover";

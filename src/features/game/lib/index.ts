@@ -1,5 +1,5 @@
-export * from "./ship-spawn.ts";
-export * from "./clamp.ts";
-export * from './morse-decode.ts';
+export * from "./ship-spawn";
+export * from "./clamp";
+export * from './morse-decode';
 
 

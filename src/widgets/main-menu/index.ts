@@ -1,1 +1,1 @@
-export {MainMenu} from './ui/MainMenu.tsx';
+export {MainMenu} from './ui/MainMenu';

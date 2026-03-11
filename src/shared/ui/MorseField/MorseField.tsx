@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import "./MorseField.less";
-import type {MorseFieldProps} from "./types.ts";
+import type {MorseFieldProps} from "./types";
 
 export function MorseField({
     inputValue,

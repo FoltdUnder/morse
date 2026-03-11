@@ -1,2 +1,2 @@
-export {MorseDecodeField} from './ui/MorseDecodeField.tsx';
-export {useMorseDecode} from './model/useMorseDecode.ts';
+export {MorseDecodeField} from './ui/MorseDecodeField';
+export {useMorseDecode} from './model/useMorseDecode';

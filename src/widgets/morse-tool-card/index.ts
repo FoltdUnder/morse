@@ -1,1 +1,1 @@
-export {MorseToolCard} from './ui/MorseToolCard.tsx'
+export {MorseToolCard} from './ui/MorseToolCard'

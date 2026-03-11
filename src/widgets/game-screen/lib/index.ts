@@ -1,1 +1,1 @@
-export * from './radar-renderer.ts';
+export * from './radar-renderer';

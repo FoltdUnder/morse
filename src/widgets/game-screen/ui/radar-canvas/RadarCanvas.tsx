@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import "./RadarCanvas.less";
-import type {RadarProps} from "./types.ts";
+import type {RadarProps} from "./types";
 import {
     beginRadarClip,
     cellToCoord,
@@ -13,7 +13,7 @@ import {
     setupCanvas
 } from "../../lib";
 import type {RadarDrawEnv} from "@/features/game";
-import {playSweepTick} from "@/shared/audio";
+import {playSweepTick} from "@/shared";
 
 
 export function RadarCanvas({shipRef, sweepAngleRef, lockedRef, targetRef, greenPulseRef, redFlickerRef}: RadarProps) {
