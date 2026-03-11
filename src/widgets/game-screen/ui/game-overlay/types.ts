@@ -1,7 +1,7 @@
-import type { GameState } from "../../hooks";
+import type { GameStatus } from "../../lib";
 
 export interface GameOverlayProps {
-    gameState: GameState;
+    gameState: GameStatus;
     progress: number;
     onStart: () => void;
 }

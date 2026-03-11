@@ -44,7 +44,7 @@ export function GameArea({
                     progress={gameState.progress}
                     score={gameState.progress}
                     target={ship.targetRef}
-                    gameState={gameState.gameState}
+                    gameState={gameState.gameStatus}
                     onPointerDown={onPointerDown}
                     onPointerUp={onPointerUp}
                 />

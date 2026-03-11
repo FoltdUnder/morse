@@ -1,8 +1,8 @@
 import { useEffect } from "react";
-import type { GameState } from "./useGameState";
+import type { GameStatus } from "../lib";
 
 interface UseKeyboardControlsProps {
-    gameState: GameState;
+    gameStatus: GameStatus;
     isPlaying: boolean;
     onStartGame: () => void;
     onPressStart: (now: number) => void;
@@ -10,7 +10,7 @@ interface UseKeyboardControlsProps {
 }
 
 export function useKeyboardControls({
-    gameState,
+    gameStatus,
     isPlaying,
     onStartGame,
     onPressStart,
@@ -22,7 +22,7 @@ export function useKeyboardControls({
             e.preventDefault();
             if (e.repeat) return;
 
-            if (gameState !== "playing") {
+            if (gameStatus !== "playing") {
                 onStartGame();
                 return;
             }
@@ -34,7 +34,7 @@ export function useKeyboardControls({
             if (e.code !== "Space") return;
             e.preventDefault();
 
-            if (gameState !== "playing") return;
+            if (gameStatus !== "playing") return;
 
             onPressEnd(performance.now());
         };
@@ -54,5 +54,5 @@ export function useKeyboardControls({
             window.removeEventListener("keyup", onKeyUp);
             window.removeEventListener("blur", blur);
         };
-    }, [gameState, isPlaying, onStartGame, onPressStart, onPressEnd]);
+    }, [gameStatus, isPlaying, onStartGame, onPressStart, onPressEnd]);
 }

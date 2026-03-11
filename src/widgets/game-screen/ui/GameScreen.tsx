@@ -21,8 +21,8 @@ export function GameScreen() {
 
     const ship = useShipTracking({
         config: cfg,
-        onProgress: gameState.incrementProgress,
-        onLifeLost: gameState.decrementLife,
+        onProgress: () => gameState.dispatch({ type: "INCREMENT_PROGRESS" }),
+        onLifeLost: () => gameState.dispatch({ type: "DECREMENT_LIFE" }),
         onCorrect: feedback.triggerGreen,
         onWrong: feedback.triggerRed,
         onClearInput: () => morseInput.clearInput(),
@@ -41,7 +41,7 @@ export function GameScreen() {
     });
 
     const handleGameStart = () => {
-        gameState.startGame();
+        gameState.dispatch({ type: "START_GAME" });
         ship.reset();
         morseInput.reset();
         feedback.reset();
@@ -49,7 +49,7 @@ export function GameScreen() {
     };
 
     useKeyboardControls({
-        gameState: gameState.gameState,
+        gameStatus: gameState.gameStatus,
         isPlaying: gameState.isPlaying,
         onStartGame: handleGameStart,
         onPressStart: morseInput.startPress,
@@ -81,7 +81,7 @@ export function GameScreen() {
 
             {!gameState.isPlaying && (
                 <GameOverlay
-                    gameState={gameState.gameState}
+                    gameState={gameState.gameStatus}
                     progress={gameState.progress}
                     onStart={handleGameStart}
                 />

@@ -1,62 +1,40 @@
-import { useEffect, useState } from "react";
-import { START_LIVES } from "@/features/game";
+import { useEffect, useReducer, useRef } from "react";
 import { startAmbience, stopAmbience } from "@/shared";
-
-export type GameState = "start" | "playing" | "gameover";
+import { gameStateReducer, initialGameState } from "../lib/gameStateMachine";
+import type { GameStatus } from "../lib/gameStateMachine";
 
 export function useGameState() {
-    const [gameState, setGameState] = useState<GameState>("start");
-    const [lives, setLives] = useState(START_LIVES);
-    const [progress, setProgress] = useState(0);
+    const [state, dispatch] = useReducer(gameStateReducer, initialGameState);
+    const prevStatusRef = useRef<GameStatus>(state.status);
 
-    const isPlaying = gameState === "playing";
+    const isPlaying = state.status === "playing";
 
-    // Stop ambience when component unmounts
+    useEffect(() => {
+        const prevStatus = prevStatusRef.current;
+        const currentStatus = state.status;
+
+        if (prevStatus !== currentStatus) {
+            if (currentStatus === "playing") {
+                startAmbience();
+            } else if (prevStatus === "playing") {
+                stopAmbience();
+            }
+        }
+
+        prevStatusRef.current = currentStatus;
+    }, [state.status]);
+
     useEffect(() => {
         return () => {
             stopAmbience();
         };
     }, []);
 
-    const resetGame = () => {
-        setLives(START_LIVES);
-        setProgress(0);
-    };
-
-    const startGame = () => {
-        resetGame();
-        setGameState("playing");
-        startAmbience();
-    };
-
-    const endGame = () => {
-        setGameState("gameover");
-        stopAmbience();
-    };
-
-    const incrementProgress = () => {
-        setProgress((p) => p + 1);
-    };
-
-    const decrementLife = () => {
-        setLives((prev) => {
-            const next = Math.max(0, prev - 1);
-            if (gameState === "playing" && next <= 0) {
-                endGame();
-            }
-            return next;
-        });
-    };
-
     return {
-        gameState,
-        lives,
-        progress,
+        gameStatus: state.status,
+        lives: state.lives,
+        progress: state.progress,
         isPlaying,
-        startGame,
-        endGame,
-        resetGame,
-        incrementProgress,
-        decrementLife,
+        dispatch,
     };
 }
