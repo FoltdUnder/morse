@@ -18,13 +18,3 @@ export function applyShipPenalty(ship: Ship): PenaltyResult {
         };
     }
 }
-
-export function shouldLoseLife(ship: Ship): boolean {
-    return ship.ring <= 1;
-}
-
-export function moveShipCloser(ship: Ship): void {
-    if (ship.ring > 1) {
-        ship.ring -= 1;
-    }
-}
